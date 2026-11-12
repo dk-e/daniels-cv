@@ -45,7 +45,7 @@ npm start
 - **Vercel project:** `daniels-cv` in `dan’s projects`
 - **Production branch:** `main`
 
-Vercel is connected to the GitHub repository. Push changes to `main` to build and deploy the updated website automatically. `vercel.json` declares Next.js, `npm ci`, `npm run build`, and the static `out/` directory.
+Vercel is connected to the GitHub repository. Push changes to `main` to build and deploy the updated website automatically. `vercel.json` declares Next.js, `npm ci`, and `npm run build`. Vercel detects the Next.js static export automatically; local builds also produce an `out/` directory.
 
 ```sh
 git add src/content/cv.ts
