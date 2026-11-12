@@ -46,6 +46,8 @@
   --subtle: #6d695e;
   --rule: #e4e1d7;
   --heading: #393831;
+  --title: var(--foreground);
+  --section-rule: var(--heading);
   --header-start: #fffefa;
   --header-end: #f1eee5;
   --header-border: #e5dfd1;
@@ -66,39 +68,42 @@
   --paper-shadow: 0 2px 4px #2b241104, 0 18px 60px -28px #2b24112e;
 }
 
+/* Dark zinc palette matched to dann.my. */
 .dark {
   color-scheme: dark;
-  --background: #151513;
-  --foreground: #e7e5de;
-  --paper: #20201d;
-  --primary: #e8e4da;
-  --primary-foreground: #24231f;
-  --accent: #d5a080;
-  --surface: #282822;
-  --surface-hover: #30302a;
-  --border: #3b3a32;
-  --border-strong: #615b4c;
-  --muted: #b5b1a5;
-  --subtle: #aaa598;
-  --rule: #3b3a32;
-  --heading: #e4e0d4;
-  --header-start: #24241f;
-  --header-end: #2a2922;
-  --header-border: #3d3b30;
-  --dot-grid: #585342;
-  --orbit: #4a4538;
-  --node: #bfa178;
-  --mark-bg: #343128;
-  --mark-border: #504936;
+  --background: #09090b;
+  --foreground: #f4f4f5;
+  --paper: #09090b;
+  --primary: #f4f4f5;
+  --primary-foreground: #09090b;
+  --accent: #d4d4d8;
+  --surface: #18181b;
+  --surface-hover: #27272a;
+  --border: #27272a;
+  --border-strong: #3f3f46;
+  --muted: #9f9fa9;
+  --subtle: #9f9fa9;
+  --rule: #27272a;
+  --heading: #d4d4d8;
+  --title: #fafafa;
+  --section-rule: #27272a;
+  --header-start: #09090b;
+  --header-end: #18181b;
+  --header-border: #27272a;
+  --dot-grid: #3f3f46;
+  --orbit: #27272a;
+  --node: #71717b;
+  --mark-bg: #18181b;
+  --mark-border: #27272a;
   --mark-shadow: #0006;
-  --brand-bg: #e7e3d9;
-  --brand-fg: #25251e;
-  --download-hover: #d8d2c2;
-  --availability-fg: #a7c4ac;
-  --availability-dot: #8eb698;
-  --selection: #624b3b;
-  --selection-fg: #fff4e8;
-  --page-glow: #24231c;
+  --brand-bg: #f4f4f5;
+  --brand-fg: #09090b;
+  --download-hover: #e4e4e7;
+  --availability-fg: #9f9fa9;
+  --availability-dot: #00d294;
+  --selection: #3f3f46;
+  --selection-fg: #fafafa;
+  --page-glow: #18181b;
   --paper-shadow: 0 2px 4px #0002, 0 18px 60px -28px #0008;
 }
 
@@ -214,6 +219,7 @@ button:focus-visible {
 }
 .cv-header h1 {
   margin: 0;
+  color: var(--title);
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(58px, 6.5vw, 88px);
   line-height: 1.02;
@@ -303,7 +309,7 @@ button:focus-visible {
 .cv-section-title {
   margin: 0;
   padding-bottom: 5px;
-  border-bottom: 1px solid var(--heading);
+  border-bottom: 1px solid var(--section-rule);
   color: var(--muted);
   font-size: 11px;
   line-height: 1.5;
@@ -431,7 +437,7 @@ button:focus-visible {
   gap: 14px;
   margin-top: 62px;
   padding: 15px 0 30px;
-  border-top: 1px solid var(--heading);
+  border-top: 1px solid var(--section-rule);
   color: var(--muted);
   font-size: 10px;
 }
@@ -671,6 +677,7 @@ button:focus-visible {
 @media print {
   :root {
     --foreground: #292823;
+    --title: #292823;
     --paper: #fff;
     --primary: #292823;
     --muted: #5c5a52;

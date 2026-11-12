@@ -91,4 +91,4 @@ Screenshots are saved to the ignored `.tmp/` directory. Use `CV_TEST_URL` to che
 
 ## Design references
 
-The main design reference is [Alex Garnepudi’s site](https://alex.cv/): editorial serif typography, a compact sidebar, and work-history rows divided by fine rules. This site keeps Daniel’s original CV content and a separate A4 print layout. Light and dark colours are defined together at the top of `src/app/globals.css`.
+The main design reference is [Alex Garnepudi’s site](https://alex.cv/): editorial serif typography, a compact sidebar, and work-history rows divided by fine rules. This site keeps Daniel’s original CV content and a separate A4 print layout. The dark palette matches [dann.my](https://dann.my/): zinc-950 background, zinc-100 text, zinc-400 secondary text, and zinc-800 dividers. Light and dark colours are defined together at the top of `src/app/globals.css`.
