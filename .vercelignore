@@ -1,0 +1,9 @@
+.git
+.next
+.tmp
+.openai
+.tools-venv
+outputs
+out
+node_modules
+.env*

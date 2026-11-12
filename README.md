@@ -38,13 +38,26 @@ npm start
 
 `npm run build` generates the sharing image and exports the finished site to `out/`. `npm start` serves that export at http://localhost:3000, so build first. You can also use the browser’s Print command for a compact version of the webpage; the Download CV button always downloads the supplied PDF.
 
-## Publish at daniels.cv
+## Hosting and deployments
 
-This is a static site and can be hosted on any platform that serves the `out/` directory. For example, import the repository into a Next.js-compatible host, use `npm run build`, and set the output directory to `out` when required.
+- **Website:** https://daniels.cv
+- **GitHub:** https://github.com/dk-e/daniels-cv (private repository)
+- **Vercel project:** `daniels-cv` in `dan’s projects`
+- **Production branch:** `main`
 
-Add `daniels.cv` as a custom domain in your chosen hosting dashboard, then use the DNS records that the host provides at your domain registrar. Add `www.daniels.cv` too if you want it, with a redirect to the apex domain. Hosting-specific DNS values should come from the deployment, not be guessed.
+Vercel is connected to the GitHub repository. Push changes to `main` to build and deploy the updated website automatically. `vercel.json` declares Next.js, `npm ci`, `npm run build`, and the static `out/` directory.
 
-A private review deployment is managed through Sites. Its `.openai/hosting.json` file identifies that preview and its static output. Connecting your custom domain is a separate hosting/DNS step. Keep your canonical URL set to the public domain you intend to use.
+```sh
+git add src/content/cv.ts
+git commit -m "Update CV content"
+git push
+```
+
+Replace the PDF separately when it changes, and include that file in your commit. Preview branches get their own Vercel deployments.
+
+Cloudflare manages DNS for `daniels.cv` with `aliza.ns.cloudflare.com` and `arnold.ns.cloudflare.com`. The apex A records and `www` CNAME use the project-specific targets supplied by Vercel. They are DNS-only; Vercel handles HTTPS and hosting. `www.daniels.cv` redirects permanently to `daniels.cv`.
+
+The original private Sites preview is independent of Vercel and is not part of the GitHub deployment pipeline. Its identity remains in `.openai/hosting.json`.
 
 ## Source map
 
