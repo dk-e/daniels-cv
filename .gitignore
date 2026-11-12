@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+.tools-venv/
+.tmp/
+.openai/cache/
+.env*
+.DS_Store
+*.tsbuildinfo
+outputs/
