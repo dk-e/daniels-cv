@@ -53,11 +53,8 @@ export default function Home() {
           className="document-toolbar no-print"
           aria-label="Document actions"
         >
-          <a href={cv.url} className="document-domain">
-            <strong>{cv.firstName.toUpperCase()}</strong> {cv.lastName}
-            <span aria-hidden="true" className="brand-copyright">
-              ©
-            </span>
+          <a href={cv.url} className="document-domain" aria-label="CV home">
+            CV
           </a>
           <div className="document-actions flex items-center gap-1.5">
             <ThemeToggle />

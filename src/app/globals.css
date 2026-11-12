@@ -146,7 +146,7 @@ button:focus-visible {
   background: var(--paper);
   border: 1px solid var(--border);
   padding: 0.6rem 1rem;
-  font-size: 13px;
+  font-size: 16px;
 }
 .skip-link:focus {
   transform: translateY(0);
@@ -161,22 +161,17 @@ button:focus-visible {
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  margin-bottom: 70px;
+  margin-bottom: 52px;
 }
 .document-domain {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 4px;
-  font-size: 13px;
-  letter-spacing: -0.025em;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   color: var(--foreground);
-}
-.document-domain strong {
-  font-weight: 650;
-}
-.brand-copyright {
-  font-size: 12px;
 }
 .download-button,
 .print-button {
@@ -188,7 +183,7 @@ button:focus-visible {
 }
 .download-button {
   padding-inline: 8px;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 450;
 }
 .print-button {
@@ -203,10 +198,10 @@ button:focus-visible {
 
 .cv-paper {
   display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
-  column-gap: 60px;
+  grid-template-columns: 230px minmax(0, 1fr);
+  column-gap: 56px;
   background: var(--paper);
-  font-size: 13.5px;
+  font-size: 16px;
   line-height: 1.6;
 }
 .cv-header {
@@ -221,29 +216,29 @@ button:focus-visible {
   margin: 0;
   color: var(--title);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(58px, 6.5vw, 88px);
+  font-size: clamp(44px, 4.5vw, 58px);
   line-height: 1.02;
   font-weight: 400;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.04em;
 }
 .cv-sidebar {
   grid-column: 1;
   grid-row: 1 / span 7;
   align-self: start;
   padding-top: 3px;
-  font-size: 13px;
+  font-size: 16px;
   line-height: 1.65;
 }
 .sidebar-bio {
   margin: 0 0 29px;
-  max-width: 200px;
+  max-width: 230px;
 }
 .sidebar-bio strong {
   font-weight: 600;
 }
 .cv-contact {
   font-style: normal;
-  font-size: 11.5px;
+  font-size: 14px;
   line-height: 2;
   color: var(--muted);
 }
@@ -276,7 +271,7 @@ button:focus-visible {
   align-items: baseline;
   gap: 7px;
   margin: 27px 0 0;
-  font-size: 10px;
+  font-size: 13px;
   line-height: 1.6;
   color: var(--muted);
 }
@@ -291,7 +286,7 @@ button:focus-visible {
 .sidebar-note {
   margin: 64px 0 0;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 13px;
   line-height: 1.8;
 }
 .sidebar-note span {
@@ -311,9 +306,9 @@ button:focus-visible {
   padding-bottom: 5px;
   border-bottom: 1px solid var(--section-rule);
   color: var(--muted);
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1.5;
-  font-weight: 400;
+  font-weight: 600;
   letter-spacing: 0.01em;
 }
 .cv-section p {
@@ -332,7 +327,7 @@ button:focus-visible {
   line-height: inherit;
 }
 .cv-entry {
-  padding: 13px 0;
+  padding: 17px 0;
   border-bottom: 1px solid var(--rule);
 }
 .entry-heading {
@@ -345,20 +340,20 @@ button:focus-visible {
 .entry-heading .entry-date {
   margin: 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 14px;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 .entry-context {
   font-weight: 400;
-  font-size: 12px;
+  font-size: 15px;
   color: var(--muted);
 }
 .cv-entry > p,
 .education-modules,
 .cv-bullets {
   color: var(--muted);
-  font-size: 12.5px;
+  font-size: 16px;
   line-height: 1.6;
 }
 .cv-section .education-modules {
@@ -366,7 +361,7 @@ button:focus-visible {
 }
 .cv-section .entry-location {
   margin: 0 0 5px;
-  font-size: 11px;
+  font-size: 14px;
 }
 .project-link {
   display: inline-flex;
@@ -402,7 +397,7 @@ button:focus-visible {
 }
 .skill-group {
   display: grid;
-  grid-template-columns: 110px 1fr;
+  grid-template-columns: 130px 1fr;
   gap: 12px;
   align-items: baseline;
   padding: 11px 0;
@@ -410,19 +405,19 @@ button:focus-visible {
 }
 .skill-group > h3 {
   margin: 0;
-  font-size: 12px;
+  font-size: 15px;
 }
 .skill-group > p {
-  font-size: 12.5px;
+  font-size: 16px;
   color: var(--muted);
 }
 .achievement-item {
   display: grid;
-  grid-template-columns: 160px 1fr;
+  grid-template-columns: 180px 1fr;
   gap: 12px;
   padding: 11px 0;
   border-bottom: 1px solid var(--rule);
-  font-size: 12.5px;
+  font-size: 16px;
 }
 .achievement-item > span {
   color: var(--muted);
@@ -439,7 +434,7 @@ button:focus-visible {
   padding: 15px 0 30px;
   border-top: 1px solid var(--section-rule);
   color: var(--muted);
-  font-size: 10px;
+  font-size: 13px;
 }
 .document-footer a:hover {
   color: var(--foreground);
@@ -514,7 +509,7 @@ button:focus-visible {
     margin: 0 0 26px;
   }
   .cv-header h1 {
-    font-size: clamp(48px, 11.5vw, 80px);
+    font-size: clamp(40px, 6vw, 52px);
   }
   .cv-sidebar {
     display: grid;
@@ -526,7 +521,7 @@ button:focus-visible {
   .sidebar-bio {
     margin: 0;
     max-width: 300px;
-    font-size: 12.5px;
+    font-size: 16px;
   }
   .cv-contact {
     grid-column: 2;
@@ -534,7 +529,7 @@ button:focus-visible {
   }
   .availability {
     margin: 0;
-    font-size: 10px;
+    font-size: 13px;
   }
   .sidebar-note {
     display: none;
@@ -553,11 +548,8 @@ button:focus-visible {
     margin-bottom: 43px;
   }
   .document-domain {
-    font-size: 11px;
+    font-size: 14px;
     gap: 3px;
-  }
-  .brand-copyright {
-    font-size: 10px;
   }
   .document-actions {
     gap: 3px;
@@ -575,7 +567,7 @@ button:focus-visible {
     width: 24px;
   }
   .cv-header h1 {
-    font-size: clamp(46px, 12.5vw, 66px);
+    font-size: clamp(36px, 9vw, 44px);
   }
   .cv-sidebar {
     grid-template-columns: 1fr;
@@ -587,7 +579,7 @@ button:focus-visible {
   .cv-contact {
     grid-column: auto;
     grid-row: auto;
-    font-size: 11px;
+    font-size: 14px;
   }
   .contact-line {
     flex-direction: row;
@@ -602,45 +594,45 @@ button:focus-visible {
     margin-top: 1px;
   }
   .cv-paper {
-    font-size: 13px;
+    font-size: 16px;
   }
   .cv-section-title {
-    font-size: 11px;
+    font-size: 14px;
   }
   .entry-heading {
     display: block;
     margin-bottom: 5px;
   }
   .entry-heading .entry-date {
-    font-size: 10.5px;
-  }
-  .cv-paper h3 {
     font-size: 13px;
   }
+  .cv-paper h3 {
+    font-size: 16px;
+  }
   .entry-context {
-    font-size: 11.5px;
+    font-size: 14px;
   }
   .cv-entry > p,
   .cv-bullets {
-    font-size: 12px;
+    font-size: 15px;
   }
   .skill-group {
-    grid-template-columns: 90px 1fr;
+    grid-template-columns: 110px 1fr;
     gap: 8px;
   }
   .skill-group > h3,
   .skill-group > p {
-    font-size: 12px;
+    font-size: 15px;
   }
   .achievement-item {
     display: block;
-    font-size: 12px;
+    font-size: 15px;
   }
   .print-colon {
     display: inline;
   }
   .document-footer {
-    font-size: 9px;
+    font-size: 13px;
     margin-top: 44px;
   }
 }
@@ -650,18 +642,12 @@ button:focus-visible {
     max-width: 63px;
     line-height: 1.4;
   }
-  .document-domain strong {
-    display: block;
-  }
-  .brand-copyright {
-    margin-left: 3px;
-  }
   .cv-header h1 {
-    font-size: 46px;
+    font-size: 36px;
   }
   .contact-line {
     column-gap: 7px;
-    font-size: 10.5px;
+    font-size: 13px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
