@@ -1,6 +1,6 @@
 # daniels.cv
 
-Daniel Keenan’s personal CV website. Built with Next.js App Router, TypeScript, Tailwind CSS, shadcn/ui, and Lucide icons. An A4-style CV with a soft blue header, restrained project highlights, and the same content and section order as the original PDF, a responsive layout, locally hosted fonts, and a static production export.
+Daniel Keenan’s personal CV website. Built with Next.js App Router, TypeScript, Tailwind CSS, shadcn/ui, and Lucide icons. An editorial CV with a serif name, compact contact sidebar, ruled sections, responsive light/dark themes, locally hosted fonts, and a static production export. The full original CV content prints on one A4 page.
 
 ## Run it
 
@@ -15,11 +15,11 @@ Open http://localhost:3000. Changes to the source appear automatically.
 
 ## Edit your CV
 
-**Start with `src/content/cv.ts`.** It contains your name, contact details, availability, introduction, projects, education, experience, skills, and achievements. Comments at the top explain the few conventions. Add or remove items in the arrays to change the sections.
+**Start with `src/content/cv.ts`.** It contains your name, contact details, availability, profile, projects, education, experience, skills, and achievements. Comments at the top explain the few conventions. Add or remove items in the arrays to change the sections.
 
 - **Contact:** update `email`, `phone`, and `links`. Set `phone` to an empty string to hide it.
 - **Profile:** edit `profile` to update the opening paragraph.
-- **Placement status:** edit `availability` to update the small header status. The header’s role label uses `role`.
+- **Placement status:** edit `availability` to update the small sidebar status. The sidebar biography uses `role` and your first education entry.
 - **Education, projects, experience, and achievements:** edit the matching arrays. Their order matches your PDF. Project bullet points are always visible.
 - **Downloadable CV:** replace `public/Daniel_Keenan_CV.pdf`. The PDF is separate from the website content and does not update automatically.
 - **Colours and fonts:** edit the CSS variables in `src/app/globals.css`.
@@ -27,7 +27,7 @@ Open http://localhost:3000. Changes to the source appear automatically.
 - **Page title and search description:** edit `src/app/layout.tsx`. Canonical URLs, sitemap, and social sharing use `cv.url` (currently `https://daniels.cv`).
 - **Social sharing image:** generated from your content during every build by `scripts/generate-og.ts`.
 
-There is no CMS, database, sign-in, analytics, or third-party font request. The CV is a single document; links and PDF downloads work without JavaScript. The print button is the only custom client interaction.
+There is no CMS, database, sign-in, analytics, or third-party font request. The CV is a single document; links and PDF downloads work without JavaScript. The theme control and print button are the custom client interactions. Theme choices are Light, Dark, and System (the default). The control follows system changes while System is selected and remembers manual preferences in local storage. Printing always uses a light A4 layout.
 
 ## Build and check
 
@@ -68,6 +68,8 @@ src/app/page.tsx                Page sections
 src/app/layout.tsx              Metadata and fonts
 src/app/globals.css             Theme and styles
 src/components/print-button.tsx  Browser print action
+src/components/theme-toggle.tsx  Light / Dark / System control
+src/components/theme-provider.tsx  System-default theme and persistence
 src/components/ui/             shadcn/ui components
 public/Daniel_Keenan_CV.pdf     Original downloadable CV
 scripts/generate-og.ts          Social sharing image generator
@@ -75,7 +77,7 @@ scripts/generate-og.ts          Social sharing image generator
 
 ## Optional browser checks
 
-A production smoke check covers the original CV content, section order, responsive widths, PDF download, print action, a one-page A4 print layout, and automated WCAG accessibility checks. If you add enough content for a second printed page, update the page-count assertion in `scripts/verify.mjs`.
+A production smoke check covers the original CV content, section order, responsive widths, PDF download, print action, a one-page A4 print layout, and automated WCAG accessibility checks in both themes, plus system-theme changes, saved preferences, keyboard control, cross-tab sync, pre-hydration appearance, and light printing from dark mode. If you add enough content for a second printed page, update the page-count assertion in `scripts/verify.mjs`.
 
 ```sh
 npx playwright install chromium
@@ -86,3 +88,7 @@ npm run verify
 ```
 
 Screenshots are saved to the ignored `.tmp/` directory. Use `CV_TEST_URL` to check another local URL and `CV_BROWSER_EXECUTABLE` to use an existing Chromium executable.
+
+## Design references
+
+The main design reference is [Alex Garnepudi’s site](https://alex.cv/): editorial serif typography, a compact sidebar, and work-history rows divided by fine rules. This site keeps Daniel’s original CV content and a separate A4 print layout. Light and dark colours are defined together at the top of `src/app/globals.css`.

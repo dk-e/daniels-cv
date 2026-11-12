@@ -1,42 +1,30 @@
 import type { ReactNode } from "react";
-import {
-  ArrowDownToLine,
-  ArrowUpRight,
-  Award,
-  Braces,
-  BriefcaseBusiness,
-  CodeXml,
-  GraduationCap,
-  ShieldCheck,
-  UserRound,
-} from "lucide-react";
+import { ArrowDownToLine, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { PrintButton } from "@/components/print-button";
 import { cv } from "@/content/cv";
 
-const sectionIcons = {
-  profile: UserRound,
-  education: GraduationCap,
-  projects: CodeXml,
-  skills: Braces,
-  experience: BriefcaseBusiness,
-  achievements: Award,
-};
+type SectionId =
+  | "profile"
+  | "education"
+  | "projects"
+  | "skills"
+  | "experience"
+  | "achievements";
 
 function CVSection({
   id,
   title,
   children,
 }: {
-  id: keyof typeof sectionIcons;
+  id: SectionId;
   title: string;
   children: ReactNode;
 }) {
-  const Icon = sectionIcons[id];
   return (
     <section id={id} className="cv-section" aria-labelledby={`${id}-heading`}>
       <h2 id={`${id}-heading`} className="cv-section-title">
-        <Icon aria-hidden="true" className="section-icon" />
         {title}
       </h2>
       {children}
@@ -66,25 +54,25 @@ export default function Home() {
           aria-label="Document actions"
         >
           <a href={cv.url} className="document-domain">
-            <span className="brand-mark" aria-hidden="true">
-              {cv.initials}
-              <span>.</span>
+            <strong>{cv.firstName.toUpperCase()}</strong> {cv.lastName}
+            <span aria-hidden="true" className="brand-copyright">
+              ©
             </span>
-            {cv.domain}
-            <span className="domain-divider">/</span>
-            <span>Curriculum vitae</span>
           </a>
-          <div className="flex items-center gap-1.5">
+          <div className="document-actions flex items-center gap-1.5">
+            <ThemeToggle />
             <PrintButton />
             <Button
               asChild
-              variant="default"
+              variant="ghost"
               size="sm"
               className="download-button"
             >
-              <a href={cv.cvFile} download>
+              <a href={cv.cvFile} download aria-label="Download PDF">
                 <ArrowDownToLine aria-hidden="true" className="size-3.5" />
-                Download PDF
+                <span>
+                  <span className="download-word">Download </span>PDF
+                </span>
               </a>
             </Button>
           </div>
@@ -93,61 +81,65 @@ export default function Home() {
         <main id="cv" className="cv-paper">
           <header className="cv-header">
             <div className="cv-heading-row">
-              <div>
-                <p className="cv-eyebrow no-print">{cv.role}</p>
-                <h1>
-                  {cv.name}
-                  <span className="name-dot no-print" aria-hidden="true">
-                    .
-                  </span>
-                </h1>
-              </div>
-              <div className="security-mark no-print" aria-hidden="true">
-                <span className="security-orbit" />
-                <span className="security-node" />
-                <span className="security-shield">
-                  <ShieldCheck strokeWidth={1.4} />
-                </span>
-              </div>
+              <h1>{cv.name}</h1>
             </div>
-            <address className="cv-contact">
-              <div className="contact-line">
-                <a href={`mailto:${cv.email}`}>{cv.email}</a>
-                {cv.phone && (
-                  <>
-                    <span aria-hidden="true" className="contact-divider">
-                      |
-                    </span>
-                    <a href={`tel:${cv.phone.replace(/\s/g, "")}`}>
-                      {cv.phone}
-                    </a>
-                  </>
-                )}
-              </div>
-              <div className="contact-line">
-                <a
-                  href={cv.links.personal.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {cv.links.personal.label}
-                </a>
-                <span aria-hidden="true" className="contact-divider">
-                  |
-                </span>
-                <a
-                  href={cv.links.linkedin.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {cv.links.linkedin.label}
-                </a>
-              </div>
-            </address>
-            <p className="availability no-print">
-              <span aria-hidden="true" />
-              {cv.availability}
-            </p>
+            <div className="cv-sidebar">
+              <p className="sidebar-bio no-print">
+                <strong>{cv.name}</strong>, {cv.role} at{" "}
+                {cv.education[0].institution}.
+              </p>
+              <address className="cv-contact">
+                <div className="contact-line">
+                  <a href={`mailto:${cv.email}`}>{cv.email}</a>
+                  {cv.phone && (
+                    <>
+                      <span aria-hidden="true" className="contact-divider">
+                        |
+                      </span>
+                      <a href={`tel:${cv.phone.replace(/\s/g, "")}`}>
+                        {cv.phone}
+                      </a>
+                    </>
+                  )}
+                </div>
+                <div className="contact-line">
+                  <a
+                    href={cv.links.personal.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {cv.links.personal.label}
+                    <ArrowUpRight
+                      className="contact-arrow"
+                      aria-hidden="true"
+                    />
+                  </a>
+                  <span aria-hidden="true" className="contact-divider">
+                    |
+                  </span>
+                  <a
+                    href={cv.links.linkedin.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {cv.links.linkedin.label}
+                    <ArrowUpRight
+                      className="contact-arrow"
+                      aria-hidden="true"
+                    />
+                  </a>
+                </div>
+              </address>
+              <p className="availability no-print">
+                <span aria-hidden="true" />
+                {cv.availability}
+              </p>
+              <p className="sidebar-note no-print">
+                Curriculum vitae
+                <br />
+                <span>{cv.domain}</span>
+              </p>
+            </div>
           </header>
 
           <CVSection id="profile" title="Profile">
@@ -197,17 +189,7 @@ export default function Home() {
           <CVSection id="skills" title="Technical skills">
             {cv.skills.map((group) => (
               <div key={group.category} className="skill-group">
-                <h3>{group.category}:</h3>{" "}
-                <p>
-                  {group.items.map((skill, index) => (
-                    <span key={skill} className="skill-label">
-                      {skill}
-                      <span className="skill-separator">
-                        {index < group.items.length - 1 ? ", " : "."}
-                      </span>
-                    </span>
-                  ))}
-                </p>
+                <h3>{group.category}:</h3> <p>{group.items.join(", ")}.</p>
               </div>
             ))}
           </CVSection>
@@ -244,7 +226,9 @@ export default function Home() {
           </CVSection>
         </main>
         <footer className="document-footer no-print">
-          <span>{cv.name}</span>
+          <span>
+            © {new Date().getFullYear()} {cv.name}
+          </span>
           <a href={cv.cvFile} download>
             Download original CV <span aria-hidden="true">↗</span>
           </a>
