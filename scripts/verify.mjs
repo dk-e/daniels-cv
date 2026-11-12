@@ -25,8 +25,10 @@ try {
   assert.equal(response.status(), 200);
   assert.ok((await page.title()).includes(cv.name));
   assert.equal(
-    await page.getByRole("heading", { level: 1 }).innerText(),
-    cv.name,
+    await page
+      .getByRole("heading", { level: 1, name: cv.name, exact: true })
+      .count(),
+    1,
   );
   assert.deepEqual(
     await page.getByRole("heading", { level: 2 }).allTextContents(),

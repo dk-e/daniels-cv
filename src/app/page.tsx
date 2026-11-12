@@ -1,21 +1,42 @@
 import type { ReactNode } from "react";
-import { ArrowDownToLine } from "lucide-react";
+import {
+  ArrowDownToLine,
+  ArrowUpRight,
+  Award,
+  Braces,
+  BriefcaseBusiness,
+  CodeXml,
+  GraduationCap,
+  ShieldCheck,
+  UserRound,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PrintButton } from "@/components/print-button";
 import { cv } from "@/content/cv";
+
+const sectionIcons = {
+  profile: UserRound,
+  education: GraduationCap,
+  projects: CodeXml,
+  skills: Braces,
+  experience: BriefcaseBusiness,
+  achievements: Award,
+};
 
 function CVSection({
   id,
   title,
   children,
 }: {
-  id: string;
+  id: keyof typeof sectionIcons;
   title: string;
   children: ReactNode;
 }) {
+  const Icon = sectionIcons[id];
   return (
     <section id={id} className="cv-section" aria-labelledby={`${id}-heading`}>
       <h2 id={`${id}-heading`} className="cv-section-title">
+        <Icon aria-hidden="true" className="section-icon" />
         {title}
       </h2>
       {children}
@@ -45,6 +66,10 @@ export default function Home() {
           aria-label="Document actions"
         >
           <a href={cv.url} className="document-domain">
+            <span className="brand-mark" aria-hidden="true">
+              {cv.initials}
+              <span>.</span>
+            </span>
             {cv.domain}
             <span className="domain-divider">/</span>
             <span>Curriculum vitae</span>
@@ -53,7 +78,7 @@ export default function Home() {
             <PrintButton />
             <Button
               asChild
-              variant="outline"
+              variant="default"
               size="sm"
               className="download-button"
             >
@@ -67,7 +92,24 @@ export default function Home() {
 
         <main id="cv" className="cv-paper">
           <header className="cv-header">
-            <h1>{cv.name}</h1>
+            <div className="cv-heading-row">
+              <div>
+                <p className="cv-eyebrow no-print">{cv.role}</p>
+                <h1>
+                  {cv.name}
+                  <span className="name-dot no-print" aria-hidden="true">
+                    .
+                  </span>
+                </h1>
+              </div>
+              <div className="security-mark no-print" aria-hidden="true">
+                <span className="security-orbit" />
+                <span className="security-node" />
+                <span className="security-shield">
+                  <ShieldCheck strokeWidth={1.4} />
+                </span>
+              </div>
+            </div>
             <address className="cv-contact">
               <div className="contact-line">
                 <a href={`mailto:${cv.email}`}>{cv.email}</a>
@@ -102,6 +144,10 @@ export default function Home() {
                 </a>
               </div>
             </address>
+            <p className="availability no-print">
+              <span aria-hidden="true" />
+              {cv.availability}
+            </p>
           </header>
 
           <CVSection id="profile" title="Profile">
@@ -127,7 +173,7 @@ export default function Home() {
 
           <CVSection id="projects" title="Technical projects">
             {cv.projects.map((project) => (
-              <article key={project.name} className="cv-entry">
+              <article key={project.name} className="cv-entry cv-project">
                 <h3>
                   <a
                     href={project.url}
@@ -136,6 +182,10 @@ export default function Home() {
                     className="project-link"
                   >
                     {project.name}
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className="project-arrow"
+                    />
                   </a>
                   <span className="entry-context"> — {project.context}</span>
                 </h3>
@@ -146,9 +196,19 @@ export default function Home() {
 
           <CVSection id="skills" title="Technical skills">
             {cv.skills.map((group) => (
-              <p key={group.category}>
-                <strong>{group.category}:</strong> {group.items.join(", ")}.
-              </p>
+              <div key={group.category} className="skill-group">
+                <h3>{group.category}:</h3>{" "}
+                <p>
+                  {group.items.map((skill, index) => (
+                    <span key={skill} className="skill-label">
+                      {skill}
+                      <span className="skill-separator">
+                        {index < group.items.length - 1 ? ", " : "."}
+                      </span>
+                    </span>
+                  ))}
+                </p>
+              </div>
             ))}
           </CVSection>
 
@@ -170,11 +230,17 @@ export default function Home() {
           </CVSection>
 
           <CVSection id="achievements" title="Achievements">
-            {cv.achievements.map((achievement) => (
-              <p key={achievement.title}>
-                <strong>{achievement.title}:</strong> {achievement.description}
-              </p>
-            ))}
+            <div className="achievement-list">
+              {cv.achievements.map((achievement) => (
+                <p key={achievement.title} className="achievement-item">
+                  <strong>
+                    {achievement.title}
+                    <span className="print-colon">:</span>
+                  </strong>{" "}
+                  <span>{achievement.description}</span>
+                </p>
+              ))}
+            </div>
           </CVSection>
         </main>
         <footer className="document-footer no-print">

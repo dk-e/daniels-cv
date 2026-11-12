@@ -1,6 +1,6 @@
 # daniels.cv
 
-Daniel Keenan’s personal CV website. Built with Next.js App Router, TypeScript, Tailwind CSS, shadcn/ui, and Lucide icons. A restrained A4-style CV with the same content and section order as the original PDF, a responsive layout, locally hosted fonts, and a static production export.
+Daniel Keenan’s personal CV website. Built with Next.js App Router, TypeScript, Tailwind CSS, shadcn/ui, and Lucide icons. An A4-style CV with a soft blue header, restrained project highlights, and the same content and section order as the original PDF, a responsive layout, locally hosted fonts, and a static production export.
 
 ## Run it
 
@@ -19,6 +19,7 @@ Open http://localhost:3000. Changes to the source appear automatically.
 
 - **Contact:** update `email`, `phone`, and `links`. Set `phone` to an empty string to hide it.
 - **Profile:** edit `profile` to update the opening paragraph.
+- **Placement status:** edit `availability` to update the small header status. The header’s role label uses `role`.
 - **Education, projects, experience, and achievements:** edit the matching arrays. Their order matches your PDF. Project bullet points are always visible.
 - **Downloadable CV:** replace `public/Daniel_Keenan_CV.pdf`. The PDF is separate from the website content and does not update automatically.
 - **Colours and fonts:** edit the CSS variables in `src/app/globals.css`.

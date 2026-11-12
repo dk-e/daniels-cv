@@ -13,6 +13,7 @@ export const cv = {
   domain: "daniels.cv",
   url: "https://daniels.cv",
   role: "BSc Cyber Security student",
+  availability: "Open to placements & internships",
   email: "keenan.dan@outlook.com",
   phone: "+44 7487 230880",
   cvFile: "/Daniel_Keenan_CV.pdf",
