@@ -1,6 +1,6 @@
 # daniels.cv
 
-Daniel Keenan’s personal CV website. Built with Next.js App Router, TypeScript, Tailwind CSS, shadcn/ui, and Lucide icons. Light theme, responsive layout, locally hosted fonts, and a static production export.
+Daniel Keenan’s personal CV website. Built with Next.js App Router, TypeScript, Tailwind CSS, shadcn/ui, and Lucide icons. A restrained A4-style CV with the same content and section order as the original PDF, a responsive layout, locally hosted fonts, and a static production export.
 
 ## Run it
 
@@ -18,15 +18,15 @@ Open http://localhost:3000. Changes to the source appear automatically.
 **Start with `src/content/cv.ts`.** It contains your name, contact details, availability, introduction, projects, education, experience, skills, and achievements. Comments at the top explain the few conventions. Add or remove items in the arrays to change the sections.
 
 - **Contact:** update `email`, `phone`, and `links`. Set `phone` to an empty string to hide it.
-- **Job search:** update `availability` and the introduction/contact wording when your situation changes.
-- **Projects:** edit the `projects` array. The `visual` field accepts `"linklens"` or `"personal"`; decorative previews are in `src/components/project-visual.tsx`.
+- **Profile:** edit `profile` to update the opening paragraph.
+- **Education, projects, experience, and achievements:** edit the matching arrays. Their order matches your PDF. Project bullet points are always visible.
 - **Downloadable CV:** replace `public/Daniel_Keenan_CV.pdf`. The PDF is separate from the website content and does not update automatically.
 - **Colours and fonts:** edit the CSS variables in `src/app/globals.css`.
 - **Layout:** edit `src/app/page.tsx`. Reusable buttons, badges, and separators live in `src/components/ui/`.
 - **Page title and search description:** edit `src/app/layout.tsx`. Canonical URLs, sitemap, and social sharing use `cv.url` (currently `https://daniels.cv`).
 - **Social sharing image:** generated from your content during every build by `scripts/generate-og.ts`.
 
-There is no CMS, database, sign-in, analytics, or third-party font request. Project details use native HTML disclosure elements. The mobile menu and copy-email button are the only custom client interactions.
+There is no CMS, database, sign-in, analytics, or third-party font request. The CV is a single document; links and PDF downloads work without JavaScript. The print button is the only custom client interaction.
 
 ## Build and check
 
@@ -36,7 +36,7 @@ npm run build
 npm start
 ```
 
-`npm run build` generates the sharing image and exports the finished site to `out/`. `npm start` serves that export at http://localhost:3000, so build first. You can also use the browser’s Print command for a compact version of the webpage; the Download CV button always downloads the supplied PDF.
+`npm run build` generates the sharing image and exports the finished site to `out/`. `npm start` serves that export at http://localhost:3000, so build first. Use the print button or the browser’s Print command for an A4 version of the webpage; the Download CV button always downloads the supplied PDF.
 
 ## Hosting and deployments
 
@@ -66,9 +66,7 @@ src/content/cv.ts               Your editable content
 src/app/page.tsx                Page sections
 src/app/layout.tsx              Metadata and fonts
 src/app/globals.css             Theme and styles
-src/components/site-header.tsx  Desktop navigation and mobile menu
-src/components/copy-email.tsx   Copy button with success/error feedback
-src/components/project-visual.tsx  Decorative project illustrations
+src/components/print-button.tsx  Browser print action
 src/components/ui/             shadcn/ui components
 public/Daniel_Keenan_CV.pdf     Original downloadable CV
 scripts/generate-og.ts          Social sharing image generator
@@ -76,7 +74,7 @@ scripts/generate-og.ts          Social sharing image generator
 
 ## Optional browser checks
 
-A production smoke check covers responsive widths, navigation, project details, the PDF download, clipboard feedback, and automated WCAG accessibility checks.
+A production smoke check covers the original CV content, section order, responsive widths, PDF download, print action, a one-page A4 print layout, and automated WCAG accessibility checks. If you add enough content for a second printed page, update the page-count assertion in `scripts/verify.mjs`.
 
 ```sh
 npx playwright install chromium

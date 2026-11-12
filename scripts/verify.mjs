@@ -6,132 +6,126 @@ import { cv } from "../src/content/cv.ts";
 
 await mkdir(".tmp", { recursive: true });
 const baseUrl = process.env.CV_TEST_URL || "http://127.0.0.1:3000";
-
 const browser = await chromium.launch({
   headless: true,
   executablePath: process.env.CV_BROWSER_EXECUTABLE,
 });
-const context = await browser.newContext({
-  viewport: { width: 1440, height: 1000 },
-  permissions: ["clipboard-read", "clipboard-write"],
-  reducedMotion: "reduce",
-});
-const page = await context.newPage();
-const errors = [];
-page.on("pageerror", (e) => errors.push(e.message));
-page.on("console", (m) => {
-  if (m.type() === "error") errors.push(m.text());
-});
-const response = await page.goto(baseUrl, { waitUntil: "networkidle" });
-assert.equal(response.status(), 200);
-assert.ok((await page.title()).includes(cv.name));
-await page.getByRole("heading", { level: 1 }).waitFor();
-await page.evaluate(() => document.fonts.ready);
-assert.equal(
-  await page.evaluate(
-    () => document.documentElement.scrollWidth <= window.innerWidth,
-  ),
-  true,
-);
-for (const id of [
-  "about",
-  "projects",
-  "education",
-  "experience",
-  "skills",
-  "achievements",
-  "contact",
-])
-  assert.equal(await page.locator("#" + id).count(), 1);
-const download = await page.request.get(new URL(cv.cvFile, baseUrl).href);
-assert.equal(download.status(), 200);
-assert.equal((await download.body()).subarray(0, 5).toString(), "%PDF-");
-assert.equal(
-  (await page.request.get(new URL("/og-image.png", baseUrl).href)).status(),
-  200,
-);
-assert.equal(
-  (await page.request.get(new URL("/sitemap.xml", baseUrl).href)).status(),
-  200,
-);
-assert.equal(await page.locator(`a[href="mailto:${cv.email}"]`).count(), 2);
-const detail = page.locator("details").first();
-await detail.locator("summary").click();
-assert.equal(await detail.getAttribute("open"), "");
-await detail.locator("summary").click();
-await page.getByRole("button", { name: "Copy email", exact: true }).click();
-await page.getByRole("button", { name: "Copied", exact: true }).waitFor();
-assert.equal(
-  await page.evaluate(() => navigator.clipboard.readText()),
-  cv.email,
-);
-const desktopAxe = await new AxeBuilder({ page })
-  .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
-  .analyze();
-assert.deepEqual(
-  desktopAxe.violations.map((x) => ({
-    id: x.id,
-    targets: x.nodes.map((n) => n.target),
-  })),
-  [],
-);
-await page.evaluate(() => window.scrollTo(0, 0));
-await page.screenshot({ path: ".tmp/desktop-hero.png" });
-await page.screenshot({ path: ".tmp/desktop-full.png", fullPage: true });
-for (const width of [320, 375, 768, 1024]) {
-  await page.setViewportSize({ width, height: 900 });
+try {
+  const context = await browser.newContext({
+    viewport: { width: 1440, height: 1100 },
+    reducedMotion: "reduce",
+  });
+  const page = await context.newPage();
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("console", (message) => {
+    if (message.type() === "error") errors.push(message.text());
+  });
+  const response = await page.goto(baseUrl, { waitUntil: "networkidle" });
+  assert.equal(response.status(), 200);
+  assert.ok((await page.title()).includes(cv.name));
   assert.equal(
-    await page.evaluate(
-      () => document.documentElement.scrollWidth <= window.innerWidth,
-    ),
-    true,
-    "Overflow at " + width,
+    await page.getByRole("heading", { level: 1 }).innerText(),
+    cv.name,
   );
-}
-await page.setViewportSize({ width: 375, height: 812 });
-await page.getByRole("button", { name: "Open navigation" }).click();
-await page
-  .getByRole("navigation", { name: "Mobile navigation" })
-  .getByRole("link", { name: "Projects" })
-  .click();
-assert.equal(
-  await page.getByRole("navigation", { name: "Mobile navigation" }).count(),
-  0,
-);
-assert.equal(new URL(page.url()).hash, "#projects");
-await page.getByRole("button", { name: "Open navigation" }).click();
-await page
-  .getByRole("navigation", { name: "Mobile navigation" })
-  .getByRole("link", { name: "About" })
-  .focus();
-await page.keyboard.press("Escape");
-assert.equal(
-  await page.getByRole("navigation", { name: "Mobile navigation" }).count(),
-  0,
-);
-await page.evaluate(() => window.scrollTo(0, 0));
-const mobileAxe = await new AxeBuilder({ page })
-  .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
-  .analyze();
-assert.deepEqual(
-  mobileAxe.violations.map((x) => ({
-    id: x.id,
-    targets: x.nodes.map((n) => n.target),
-  })),
-  [],
-);
-await page.screenshot({ path: ".tmp/mobile-hero.png" });
-await page.screenshot({ path: ".tmp/mobile-full.png", fullPage: true });
-await page.evaluate(() => {
-  navigator.clipboard.writeText = async () => {
-    throw new Error("denied");
+  assert.deepEqual(
+    await page.getByRole("heading", { level: 2 }).allTextContents(),
+    [
+      "Profile",
+      "Education",
+      "Technical projects",
+      "Technical skills",
+      "Work experience",
+      "Achievements",
+    ],
+  );
+  assert.equal(await page.locator("#profile p").textContent(), cv.profile);
+  for (const project of cv.projects)
+    for (const bullet of project.bullets)
+      assert.equal(await page.getByText(bullet, { exact: true }).count(), 1);
+  assert.equal(await page.locator(`a[href="mailto:${cv.email}"]`).count(), 1);
+  if (cv.phone)
+    assert.equal(
+      await page
+        .locator(`a[href="tel:${cv.phone.replace(/\s/g, "")}"]`)
+        .count(),
+      1,
+    );
+  const pdf = await page.request.get(new URL(cv.cvFile, baseUrl).href);
+  assert.equal(pdf.status(), 200);
+  assert.equal((await pdf.body()).subarray(0, 5).toString(), "%PDF-");
+  const [download] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByRole("link", { name: "Download PDF", exact: true }).click(),
+  ]);
+  assert.equal(download.suggestedFilename(), cv.cvFile.split("/").at(-1));
+  assert.equal(
+    (await page.request.get(new URL("/og-image.png", baseUrl).href)).status(),
+    200,
+  );
+  assert.equal(
+    (await page.request.get(new URL("/sitemap.xml", baseUrl).href)).status(),
+    200,
+  );
+  await page.evaluate(() => {
+    window.__printCalls = 0;
+    window.print = () => {
+      window.__printCalls += 1;
+    };
+  });
+  await page.getByRole("button", { name: "Print CV", exact: true }).click();
+  assert.equal(await page.evaluate(() => window.__printCalls), 1);
+  await page.getByRole("heading", { level: 1 }).click();
+  await page.evaluate(() => document.fonts.ready);
+  const paperWidth = await page
+    .locator("#cv")
+    .evaluate((element) => element.getBoundingClientRect().width);
+  assert.ok(
+    Math.abs(paperWidth - 793.7) < 2,
+    "Desktop sheet should be A4 width",
+  );
+  const a11y = async () => {
+    const result = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+      .analyze();
+    assert.deepEqual(
+      result.violations.map((item) => ({
+        id: item.id,
+        targets: item.nodes.map((node) => node.target),
+      })),
+      [],
+    );
   };
-});
-await page.getByRole("button", { name: "Copy email", exact: true }).waitFor();
-await page.getByRole("button", { name: "Copy email", exact: true }).click();
-await page.getByRole("status").filter({ hasText: "Couldn’t copy." }).waitFor();
-assert.deepEqual(errors, []);
-console.log(
-  "PASS: production page, all section anchors, original PDF, sharing image, sitemap, project details, clipboard success/failure, mobile navigation, Escape, 5 responsive widths, desktop/mobile WCAG 2.1 AA checks, no browser errors.",
-);
-await browser.close();
+  await a11y();
+  await page.screenshot({ path: ".tmp/desktop-full.png", fullPage: true });
+  await page.screenshot({ path: ".tmp/desktop-hero.png" });
+  const printed = await page.pdf({
+    path: ".tmp/printed-cv.pdf",
+    preferCSSPageSize: true,
+    printBackground: true,
+  });
+  const printPages = (
+    printed.toString("latin1").match(/\/Type\s*\/Page\b/g) || []
+  ).length;
+  assert.equal(printPages, 1, "The current CV should print on one A4 page");
+  for (const width of [320, 375, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    assert.equal(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+      true,
+      `Horizontal overflow at ${width}px`,
+    );
+  }
+  await page.setViewportSize({ width: 375, height: 812 });
+  await a11y();
+  await page.screenshot({ path: ".tmp/mobile-full.png", fullPage: true });
+  await page.screenshot({ path: ".tmp/mobile-hero.png" });
+  assert.deepEqual(errors, []);
+  console.log(
+    "PASS: CV content and section order, original PDF download, print action, one-page A4 print output, sharing image, sitemap, five responsive widths, desktop/mobile WCAG checks, no browser errors.",
+  );
+} finally {
+  await browser.close();
+}
