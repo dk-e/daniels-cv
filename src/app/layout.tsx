@@ -8,7 +8,7 @@ import { cv } from "@/content/cv";
 export const metadata: Metadata = {
   metadataBase: new URL(cv.url),
   title: `${cv.name} — CV`,
-  description: `${cv.name}, BSc Cyber Security student at Manchester Metropolitan University. Explore my projects, experience, and skills. Open to placements and internships.`,
+  description: `${cv.name}, ${cv.role} at ${cv.education[0].institution}. Explore my projects, experience, and skills. Open to placements.`,
   alternates: { canonical: "/" },
   openGraph: {
     title: `${cv.name} — CV`,

@@ -42,7 +42,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" v
 <text font-family="Arial,sans-serif" font-size="18" fill="#2b2a27">${textLines(cv.profile, 83, 340, 296, 28)}</text>
 <text x="340" y="495" font-family="Arial,sans-serif" font-size="15" fill="#66645b">Education</text><path d="M340 506h800" stroke="#393831"/>
 <text x="340" y="542" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#2b2a27">${escape(cv.education[0].institution)}</text>
-<text x="340" y="574" font-family="Arial,sans-serif" font-size="17" fill="#66645b">${escape(cv.education[0].description.split(" — ")[0])}</text><path d="M340 599h800" stroke="#e4e1d7"/>
+<text x="340" y="574" font-family="Arial,sans-serif" font-size="17" fill="#66645b">${escape(cv.education[0].description.split(" | ")[0])}</text><path d="M340 599h800" stroke="#e4e1d7"/>
 </svg>`;
 await sharp(Buffer.from(svg)).png().toFile("public/og-image.png");
 console.log("Generated public/og-image.png from src/content/cv.ts");

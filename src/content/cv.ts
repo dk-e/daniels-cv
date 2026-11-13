@@ -12,8 +12,8 @@ export const cv = {
   initials: "DK",
   domain: "daniels.cv",
   url: "https://daniels.cv",
-  role: "BSc Cyber Security student",
-  availability: "Open to placements & internships",
+  role: "Cyber Security undergraduate",
+  availability: "Open to placements",
   email: "keenan.dan@outlook.com",
   phone: "+44 7487 230880",
   cvFile: "/Daniel_Keenan_CV.pdf",
@@ -25,13 +25,12 @@ export const cv = {
     },
   },
   profile:
-    "BSc Cyber Security student at Manchester Metropolitan University, seeking a placement or internship to apply my academic learning in a professional environment. I have a strong interest in protecting systems and information, and I am keen to develop my technical skills through practical experience. I want to learn from experienced professionals, contribute to team projects and build a solid foundation for a career in cyber security.",
+    "Cyber Security undergraduate at Manchester Metropolitan University seeking a placement to apply my academic knowledge and project experience in a professional security team. Achieved an 80% first-year average and developed an educational phishing-awareness prototype through a university team project. Keen to contribute to practical security work while developing my technical and problem-solving skills.",
   education: [
     {
       institution: "Manchester Metropolitan University",
-      period: "September 2025 – Present",
-      description:
-        "BSc (Hons) Cyber Security — First class marks in first year modules, averaging 80% overall.",
+      period: "Sep 2025 – Present",
+      description: "BSc (Hons) Cyber Security | First-year average: 80%",
       modules: [
         "Programming",
         "Security Fundamentals",
@@ -44,36 +43,35 @@ export const cv = {
     },
     {
       institution: "New College Pontefract",
-      period: "September 2023 – July 2025",
+      period: "Sep 2023 – Jul 2025",
       description:
         "Information Technology: D*D*; Accounting: C. Distinctions in all IT units.",
       modules: [],
     },
     {
       institution: "Crofton Academy",
-      period: "September 2018 – July 2023",
-      description: "GCSEs: Maths 7; Science 7, 7; English 5, 4.",
+      period: "2018–2023",
+      description: "GCSE Maths 7; English 5; Science 7, 7.",
       modules: [],
     },
   ],
   projects: [
     {
       name: "LinkLens",
-      context: "University Team Project",
+      context: "University team project",
       url: "https://linklens-one.vercel.app/",
       bullets: [
-        "Developed an educational URL-analysis prototype using Next.js, React and TypeScript to help users recognise potential phishing indicators.",
+        "Developed an educational URL-analysis prototype in Next.js, React and TypeScript to help users recognise potential phishing indicators.",
         "Implemented checks for HTTP links, IP-address hosts, flagged domain suffixes, long URLs and suspicious wording, with a score and explanations.",
-        "Created a visual URL breakdown and educational guidance; analysis runs locally in the browser without storing submitted links.",
+        "Created a visual URL breakdown and guidance; analysis runs in the browser without storing submitted links.",
       ],
     },
     {
-      name: "Personal Website",
+      name: "Personal website",
       context: "dann.my",
       url: "https://dann.my/",
       bullets: [
-        "Built a personal website using Next.js, React, TypeScript and Tailwind CSS.",
-        "Implemented a blog, interactive travel map and API integrations for music and live activity information.",
+        "Built a website with Next.js, React, TypeScript and Tailwind CSS, including a blog, interactive travel map and API integrations for music and live activity.",
       ],
     },
   ],
@@ -91,30 +89,28 @@ export const cv = {
     {
       role: "Sales Assistant",
       company: "Eden Menswear",
-      period: "August 2023 – Present",
+      period: "Aug 2023 – Present",
       location: "Castleford, West Yorkshire",
       description: "",
       bullets: [
-        "Communicate information clearly to customers and engage confidently with new people.",
-        "Work with colleagues towards sales targets, handle transactions safely and maintain reliability and punctuality.",
+        "Assist customers, explain product information and work with colleagues towards sales targets while handling transactions safely.",
       ],
     },
     {
-      role: "Work Experience",
+      role: "IT work experience",
       company: "Amico IT",
-      period: "2024",
+      period: "2024 (two days)",
       location: "Castleford, West Yorkshire",
       description:
-        "Shadowed IT staff during a two-day placement and helped clients over the phone, developing industry insight and client communication skills.",
+        "Shadowed IT staff and helped clients over the phone during a two-day placement.",
       bullets: [],
     },
   ],
   achievements: [
-    { title: "MMU Hackathon", description: "HM — “Most impactful idea”" },
     {
       title: "Cyber Switch-Up",
       description: "National finalist — top 60 of 5,000 participants.",
     },
-    { title: "Code Institute", description: "5-Day Coding Challenge." },
+    { title: "MMU Hackathon", description: "HM — “Most impactful idea”." },
   ],
 } as const;

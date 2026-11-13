@@ -68,14 +68,14 @@
   --paper-shadow: 0 2px 4px #2b241104, 0 18px 60px -28px #2b24112e;
 }
 
-/* Dark zinc palette matched to dann.my. */
+/* Dark zinc palette with a soft charcoal background. */
 .dark {
   color-scheme: dark;
-  --background: #09090b;
+  --background: #121214;
   --foreground: #f4f4f5;
-  --paper: #09090b;
+  --paper: #121214;
   --primary: #f4f4f5;
-  --primary-foreground: #09090b;
+  --primary-foreground: #121214;
   --accent: #d4d4d8;
   --surface: #18181b;
   --surface-hover: #27272a;
@@ -87,7 +87,7 @@
   --heading: #d4d4d8;
   --title: #fafafa;
   --section-rule: #27272a;
-  --header-start: #09090b;
+  --header-start: #121214;
   --header-end: #18181b;
   --header-border: #27272a;
   --dot-grid: #3f3f46;
@@ -97,7 +97,7 @@
   --mark-border: #27272a;
   --mark-shadow: #0006;
   --brand-bg: #f4f4f5;
-  --brand-fg: #09090b;
+  --brand-fg: #121214;
   --download-hover: #e4e4e7;
   --availability-fg: #9f9fa9;
   --availability-dot: #00d294;

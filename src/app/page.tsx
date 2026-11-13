@@ -191,6 +191,20 @@ export default function Home() {
             ))}
           </CVSection>
 
+          <CVSection id="achievements" title="Achievements">
+            <div className="achievement-list">
+              {cv.achievements.map((achievement) => (
+                <p key={achievement.title} className="achievement-item">
+                  <strong>
+                    {achievement.title}
+                    <span className="print-colon">:</span>
+                  </strong>{" "}
+                  <span>{achievement.description}</span>
+                </p>
+              ))}
+            </div>
+          </CVSection>
+
           <CVSection id="experience" title="Work experience">
             {cv.experience.map((job) => (
               <article key={job.company} className="cv-entry">
@@ -206,20 +220,6 @@ export default function Home() {
                 {job.bullets.length > 0 && <BulletList items={job.bullets} />}
               </article>
             ))}
-          </CVSection>
-
-          <CVSection id="achievements" title="Achievements">
-            <div className="achievement-list">
-              {cv.achievements.map((achievement) => (
-                <p key={achievement.title} className="achievement-item">
-                  <strong>
-                    {achievement.title}
-                    <span className="print-colon">:</span>
-                  </strong>{" "}
-                  <span>{achievement.description}</span>
-                </p>
-              ))}
-            </div>
           </CVSection>
         </main>
         <footer className="document-footer no-print">

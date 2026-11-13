@@ -85,8 +85,8 @@ try {
       "Education",
       "Technical projects",
       "Technical skills",
-      "Work experience",
       "Achievements",
+      "Work experience",
     ],
   );
   assert.equal(await page.locator("#profile p").textContent(), cv.profile);
