@@ -2,13 +2,12 @@ import type { Metadata } from "next";
 import "@fontsource-variable/geist";
 import "@fontsource-variable/geist-mono";
 import "./globals.css";
-import { ThemeProvider } from "@/components/theme-provider";
 import { cv } from "@/content/cv";
 
 export const metadata: Metadata = {
   metadataBase: new URL(cv.url),
   title: `${cv.name} — CV`,
-  description: `${cv.name}, ${cv.role} at ${cv.education[0].institution}. Explore my projects, experience, and skills. Open to placements.`,
+  description: `${cv.name}, ${cv.role} at ${cv.education[0].institution}. Explore my projects, experience, and skills.`,
   alternates: { canonical: "/" },
   openGraph: {
     title: `${cv.name} — CV`,
@@ -34,10 +33,8 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-GB" suppressHydrationWarning>
-      <body>
-        <ThemeProvider>{children}</ThemeProvider>
-      </body>
+    <html lang="en-GB">
+      <body>{children}</body>
     </html>
   );
 }

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
+import Image from "next/image";
 import { ArrowDownToLine, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { PrintButton } from "@/components/print-button";
 import { cv } from "@/content/cv";
 
@@ -42,6 +42,23 @@ function BulletList({ items }: { items: readonly string[] }) {
   );
 }
 
+function LogoEntry({ logo, children }: { logo?: string; children: ReactNode }) {
+  return (
+    <article className="cv-entry logo-entry">
+      {logo && (
+        <Image
+          src={logo}
+          alt=""
+          width={36}
+          height={36}
+          className="entry-logo no-print"
+        />
+      )}
+      <div className="entry-details">{children}</div>
+    </article>
+  );
+}
+
 export default function Home() {
   return (
     <>
@@ -57,7 +74,6 @@ export default function Home() {
             CV
           </a>
           <div className="document-actions flex items-center gap-1.5">
-            <ThemeToggle />
             <PrintButton />
             <Button
               asChild
@@ -77,66 +93,46 @@ export default function Home() {
 
         <main id="cv" className="cv-paper">
           <header className="cv-header">
-            <div className="cv-heading-row">
-              <h1>{cv.name}</h1>
-            </div>
-            <div className="cv-sidebar">
-              <p className="sidebar-bio no-print">
-                <strong>{cv.name}</strong>, {cv.role} at{" "}
-                {cv.education[0].institution}.
-              </p>
-              <address className="cv-contact">
-                <div className="contact-line">
-                  <a href={`mailto:${cv.email}`}>{cv.email}</a>
-                  {cv.phone && (
-                    <>
-                      <span aria-hidden="true" className="contact-divider">
-                        |
-                      </span>
-                      <a href={`tel:${cv.phone.replace(/\s/g, "")}`}>
-                        {cv.phone}
-                      </a>
-                    </>
-                  )}
-                </div>
-                <div className="contact-line">
-                  <a
-                    href={cv.links.personal.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {cv.links.personal.label}
-                    <ArrowUpRight
-                      className="contact-arrow"
-                      aria-hidden="true"
-                    />
-                  </a>
-                  <span aria-hidden="true" className="contact-divider">
-                    |
-                  </span>
-                  <a
-                    href={cv.links.linkedin.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {cv.links.linkedin.label}
-                    <ArrowUpRight
-                      className="contact-arrow"
-                      aria-hidden="true"
-                    />
-                  </a>
-                </div>
-              </address>
-              <p className="availability no-print">
-                <span aria-hidden="true" />
-                {cv.availability}
-              </p>
-              <p className="sidebar-note no-print">
-                Curriculum vitae
-                <br />
-                <span>{cv.domain}</span>
-              </p>
-            </div>
+            <h1>{cv.name}</h1>
+            <p className="cv-tagline no-print">
+              {cv.role} at {cv.education[0].institution}
+            </p>
+            <address className="cv-contact">
+              <div className="contact-line">
+                <a href={`mailto:${cv.email}`}>{cv.email}</a>
+                {cv.phone && (
+                  <>
+                    <span aria-hidden="true" className="contact-divider">
+                      |
+                    </span>
+                    <a href={`tel:${cv.phone.replace(/\s/g, "")}`}>
+                      {cv.phone}
+                    </a>
+                  </>
+                )}
+              </div>
+              <div className="contact-line">
+                <a
+                  href={cv.links.personal.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {cv.links.personal.label}
+                  <ArrowUpRight className="contact-arrow" aria-hidden="true" />
+                </a>
+                <span aria-hidden="true" className="contact-divider">
+                  |
+                </span>
+                <a
+                  href={cv.links.linkedin.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {cv.links.linkedin.label}
+                  <ArrowUpRight className="contact-arrow" aria-hidden="true" />
+                </a>
+              </div>
+            </address>
           </header>
 
           <CVSection id="profile" title="Profile">
@@ -145,7 +141,10 @@ export default function Home() {
 
           <CVSection id="education" title="Education">
             {cv.education.map((item) => (
-              <article key={item.institution} className="cv-entry">
+              <LogoEntry
+                key={item.institution}
+                logo={"logo" in item ? item.logo : undefined}
+              >
                 <div className="entry-heading">
                   <h3>{item.institution}</h3>
                   <p className="entry-date">{item.period}</p>
@@ -156,7 +155,7 @@ export default function Home() {
                     Modules: {item.modules.join(", ")}.
                   </p>
                 )}
-              </article>
+              </LogoEntry>
             ))}
           </CVSection>
 
@@ -207,7 +206,10 @@ export default function Home() {
 
           <CVSection id="experience" title="Work experience">
             {cv.experience.map((job) => (
-              <article key={job.company} className="cv-entry">
+              <LogoEntry
+                key={job.company}
+                logo={"logo" in job ? job.logo : undefined}
+              >
                 <div className="entry-heading">
                   <h3>
                     {job.role}
@@ -218,7 +220,7 @@ export default function Home() {
                 <p className="entry-location">{job.location}</p>
                 {job.description && <p>{job.description}</p>}
                 {job.bullets.length > 0 && <BulletList items={job.bullets} />}
-              </article>
+              </LogoEntry>
             ))}
           </CVSection>
         </main>
