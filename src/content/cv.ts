@@ -13,7 +13,6 @@ export const cv = {
   domain: "daniels.cv",
   url: "https://daniels.cv",
   role: "Cyber Security undergraduate",
-  availability: "Open to placements",
   email: "keenan.dan@outlook.com",
   phone: "+44 7487 230880",
   cvFile: "/Daniel_Keenan_CV.pdf",
@@ -29,6 +28,7 @@ export const cv = {
   education: [
     {
       institution: "Manchester Metropolitan University",
+      logo: "/logos/manchester-met.png",
       period: "Sep 2025 – Present",
       description: "BSc (Hons) Cyber Security | First-year average: 80%",
       modules: [
@@ -43,6 +43,7 @@ export const cv = {
     },
     {
       institution: "New College Pontefract",
+      logo: "/logos/new-college-pontefract.png",
       period: "Sep 2023 – Jul 2025",
       description:
         "Information Technology: D*D*; Accounting: C. Distinctions in all IT units.",
@@ -50,6 +51,7 @@ export const cv = {
     },
     {
       institution: "Crofton Academy",
+      logo: "/logos/crofton-academy.png",
       period: "2018–2023",
       description: "GCSE Maths 7; English 5; Science 7, 7.",
       modules: [],
@@ -89,6 +91,7 @@ export const cv = {
     {
       role: "Sales Assistant",
       company: "Eden Menswear",
+      logo: "/logos/eden-menswear.jpg",
       period: "Aug 2023 – Present",
       location: "Castleford, West Yorkshire",
       description: "",
@@ -99,6 +102,7 @@ export const cv = {
     {
       role: "IT work experience",
       company: "Amico IT",
+      logo: "/logos/amico-it.jpg",
       period: "2024 (two days)",
       location: "Castleford, West Yorkshire",
       description:

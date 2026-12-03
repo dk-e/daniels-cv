@@ -1,6 +1,5 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-@custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
   --color-background: var(--background);
@@ -27,84 +26,28 @@
   --radius-xl: 0.75rem;
 }
 
-/* The full light/dark palette is here, so it is easy to personalise. */
 :root {
   color-scheme: light;
   --font-geist: "Geist Variable", Arial, sans-serif;
   --font-geist-mono: "Geist Mono Variable", monospace;
-  --background: #efeee9;
-  --foreground: #2b2a27;
-  --paper: #fffefa;
-  --primary: #292925;
-  --primary-foreground: #fffefa;
-  --accent: #a14d36;
-  --surface: #f6f5ef;
-  --surface-hover: #efede4;
-  --border: #deddd4;
-  --border-strong: #c6c1b4;
-  --muted: #66645b;
-  --subtle: #6d695e;
-  --rule: #e4e1d7;
-  --heading: #393831;
+  --background: #fff;
+  --foreground: #24262b;
+  --paper: #fff;
+  --primary: #24262b;
+  --primary-foreground: #fff;
+  --accent: #666;
+  --surface: #f5f6f8;
+  --surface-hover: #f2f2f2;
+  --border: #dee2e8;
+  --border-strong: #c5ccd8;
+  --muted: #5c6370;
+  --subtle: #686f7b;
+  --rule: #e3e6eb;
+  --heading: #333842;
   --title: var(--foreground);
   --section-rule: var(--heading);
-  --header-start: #fffefa;
-  --header-end: #f1eee5;
-  --header-border: #e5dfd1;
-  --dot-grid: #c5bdac;
-  --orbit: #ddd6c5;
-  --node: #9d7959;
-  --mark-bg: #fffefa;
-  --mark-border: #e7e1d4;
-  --mark-shadow: #5f51352e;
-  --brand-bg: #2b2a25;
-  --brand-fg: #f9f6ed;
-  --download-hover: #434139;
-  --availability-fg: #4c6451;
-  --availability-dot: #548461;
-  --selection: #e9d8cb;
-  --selection-fg: #492c20;
-  --page-glow: #e8e3d6;
-  --paper-shadow: 0 2px 4px #2b241104, 0 18px 60px -28px #2b24112e;
-}
-
-/* Dark zinc palette with a soft charcoal background. */
-.dark {
-  color-scheme: dark;
-  --background: #121214;
-  --foreground: #f4f4f5;
-  --paper: #121214;
-  --primary: #f4f4f5;
-  --primary-foreground: #121214;
-  --accent: #d4d4d8;
-  --surface: #18181b;
-  --surface-hover: #27272a;
-  --border: #27272a;
-  --border-strong: #3f3f46;
-  --muted: #9f9fa9;
-  --subtle: #9f9fa9;
-  --rule: #27272a;
-  --heading: #d4d4d8;
-  --title: #fafafa;
-  --section-rule: #27272a;
-  --header-start: #121214;
-  --header-end: #18181b;
-  --header-border: #27272a;
-  --dot-grid: #3f3f46;
-  --orbit: #27272a;
-  --node: #71717b;
-  --mark-bg: #18181b;
-  --mark-border: #27272a;
-  --mark-shadow: #0006;
-  --brand-bg: #f4f4f5;
-  --brand-fg: #121214;
-  --download-hover: #e4e4e7;
-  --availability-fg: #9f9fa9;
-  --availability-dot: #00d294;
-  --selection: #3f3f46;
-  --selection-fg: #fafafa;
-  --page-glow: #18181b;
-  --paper-shadow: 0 2px 4px #0002, 0 18px 60px -28px #0008;
+  --selection: #e5e5e5;
+  --selection-fg: #242424;
 }
 
 * {
@@ -153,7 +96,7 @@ button:focus-visible {
 }
 
 .document-wrap {
-  width: min(100% - 80px, 1120px);
+  width: min(100% - 48px, 800px);
   margin: 30px auto 0;
 }
 .document-toolbar {
@@ -161,7 +104,7 @@ button:focus-visible {
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  margin-bottom: 52px;
+  margin-bottom: 30px;
 }
 .document-domain {
   display: inline-flex;
@@ -197,46 +140,32 @@ button:focus-visible {
 }
 
 .cv-paper {
-  display: grid;
-  grid-template-columns: 230px minmax(0, 1fr);
-  column-gap: 56px;
   background: var(--paper);
   font-size: 16px;
   line-height: 1.6;
 }
 .cv-header {
-  display: contents;
-}
-.cv-heading-row {
-  grid-column: 2;
-  grid-row: 1;
-  margin: -6px 0 31px;
+  margin-bottom: 32px;
 }
 .cv-header h1 {
   margin: 0;
   color: var(--title);
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(44px, 4.5vw, 58px);
-  line-height: 1.02;
-  font-weight: 400;
-  letter-spacing: -0.04em;
+  font-family: var(--font-geist-mono);
+  font-size: clamp(30px, 4vw, 40px);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.045em;
 }
-.cv-sidebar {
-  grid-column: 1;
-  grid-row: 1 / span 7;
-  align-self: start;
-  padding-top: 3px;
-  font-size: 16px;
-  line-height: 1.65;
-}
-.sidebar-bio {
-  margin: 0 0 29px;
-  max-width: 230px;
-}
-.sidebar-bio strong {
-  font-weight: 600;
+.cv-tagline {
+  margin: 6px 0 9px;
+  font-family: var(--font-geist-mono);
+  font-size: clamp(14px, 2.4vw, 16px);
+  line-height: 1.5;
 }
 .cv-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 20px;
   font-style: normal;
   font-size: 14px;
   line-height: 2;
@@ -244,7 +173,9 @@ button:focus-visible {
 }
 .contact-line {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 9px;
 }
 .cv-contact a {
   display: inline-flex;
@@ -256,45 +187,18 @@ button:focus-visible {
   text-underline-offset: 4px;
 }
 .cv-contact a:hover {
-  color: var(--foreground);
-  text-decoration-color: var(--foreground);
+  color: var(--accent);
+  text-decoration-color: var(--accent);
 }
 .contact-arrow {
   width: 10px;
   height: 10px;
 }
 .contact-divider {
-  display: none;
-}
-.availability {
-  display: flex;
-  align-items: baseline;
-  gap: 7px;
-  margin: 27px 0 0;
-  font-size: 13px;
-  line-height: 1.6;
-  color: var(--muted);
-}
-.availability > span {
-  flex-shrink: 0;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--availability-dot);
-  transform: translateY(-1px);
-}
-.sidebar-note {
-  margin: 64px 0 0;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.8;
-}
-.sidebar-note span {
   color: var(--subtle);
 }
 
 .cv-section {
-  grid-column: 2;
   margin-top: 29px;
   scroll-margin-top: 24px;
 }
@@ -330,6 +234,24 @@ button:focus-visible {
   padding: 17px 0;
   border-bottom: 1px solid var(--rule);
 }
+.logo-entry {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.entry-logo {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: white;
+}
+.entry-details {
+  flex: 1;
+  min-width: 0;
+}
 .entry-heading {
   display: flex;
   justify-content: space-between;
@@ -350,6 +272,7 @@ button:focus-visible {
   color: var(--muted);
 }
 .cv-entry > p,
+.entry-details > p,
 .education-modules,
 .cv-bullets {
   color: var(--muted);
@@ -373,7 +296,8 @@ button:focus-visible {
   text-underline-offset: 4px;
 }
 .project-link:hover {
-  text-decoration-color: var(--foreground);
+  color: var(--accent);
+  text-decoration-color: var(--accent);
 }
 .project-arrow {
   width: 11px;
@@ -440,104 +364,6 @@ button:focus-visible {
   color: var(--foreground);
 }
 
-/* Native radios keep the theme control keyboard accessible. */
-.theme-toggle {
-  display: flex;
-  flex-shrink: 0;
-  gap: 1px;
-  margin: 0 2px 0 0;
-  padding: 2px;
-  border: 1px solid var(--border);
-  border-radius: 5px;
-  background: var(--surface);
-}
-.theme-option {
-  display: grid;
-  place-items: center;
-  position: relative;
-  cursor: pointer;
-}
-.theme-radio {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  opacity: 0;
-  cursor: pointer;
-}
-.theme-option > span {
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 3px;
-  color: var(--muted);
-}
-.theme-option svg {
-  width: 13px;
-  height: 13px;
-  stroke-width: 1.6;
-}
-.theme-option:hover > span {
-  background: var(--surface-hover);
-  color: var(--foreground);
-}
-.theme-option input:checked + span {
-  background: var(--paper);
-  color: var(--foreground);
-  box-shadow: 0 1px 3px #00000014;
-}
-.theme-option input:focus-visible + span {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-
-@media (max-width: 900px) {
-  .document-wrap {
-    width: calc(100% - 48px);
-    margin-top: 23px;
-  }
-  .document-toolbar {
-    margin-bottom: 48px;
-  }
-  .cv-paper {
-    display: block;
-  }
-  .cv-heading-row {
-    margin: 0 0 26px;
-  }
-  .cv-header h1 {
-    font-size: clamp(40px, 6vw, 52px);
-  }
-  .cv-sidebar {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px 24px;
-    padding-top: 0;
-    margin-bottom: 34px;
-  }
-  .sidebar-bio {
-    margin: 0;
-    max-width: 300px;
-    font-size: 16px;
-  }
-  .cv-contact {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-  }
-  .availability {
-    margin: 0;
-    font-size: 13px;
-  }
-  .sidebar-note {
-    display: none;
-  }
-  .cv-section {
-    margin-top: 29px;
-  }
-}
 @media (max-width: 520px) {
   .document-wrap {
     width: calc(100% - 36px);
@@ -545,7 +371,7 @@ button:focus-visible {
   }
   .document-toolbar {
     gap: 8px;
-    margin-bottom: 43px;
+    margin-bottom: 24px;
   }
   .document-domain {
     font-size: 14px;
@@ -563,41 +389,8 @@ button:focus-visible {
   .print-button {
     width: 26px;
   }
-  .theme-option > span {
-    width: 24px;
-  }
-  .cv-header h1 {
-    font-size: clamp(36px, 9vw, 44px);
-  }
-  .cv-sidebar {
-    grid-template-columns: 1fr;
-    gap: 17px;
-  }
-  .sidebar-bio {
-    max-width: 290px;
-  }
-  .cv-contact {
-    grid-column: auto;
-    grid-row: auto;
-    font-size: 14px;
-  }
-  .contact-line {
-    flex-direction: row;
-    flex-wrap: wrap;
-    column-gap: 10px;
-  }
-  .contact-divider {
-    display: inline;
-    color: var(--subtle);
-  }
-  .availability {
-    margin-top: 1px;
-  }
-  .cv-paper {
-    font-size: 16px;
-  }
-  .cv-section-title {
-    font-size: 14px;
+  .cv-header {
+    margin-bottom: 26px;
   }
   .entry-heading {
     display: block;
@@ -613,6 +406,7 @@ button:focus-visible {
     font-size: 14px;
   }
   .cv-entry > p,
+  .entry-details > p,
   .cv-bullets {
     font-size: 15px;
   }
@@ -642,9 +436,6 @@ button:focus-visible {
     max-width: 63px;
     line-height: 1.4;
   }
-  .cv-header h1 {
-    font-size: 36px;
-  }
   .contact-line {
     column-gap: 7px;
     font-size: 13px;
@@ -669,11 +460,7 @@ button:focus-visible {
     --muted: #5c5a52;
     --heading: #393831;
     --rule: #dedbd1;
-    --accent: #77503e;
     --subtle: #68645b;
-  }
-  html {
-    color-scheme: light !important;
   }
   html,
   body {
@@ -697,12 +484,7 @@ button:focus-visible {
     line-height: 1.4;
   }
   .cv-header {
-    display: block;
     margin: 0 0 14px;
-  }
-  .cv-heading-row {
-    display: block;
-    margin: 0;
   }
   .cv-header h1 {
     font-family: var(--font-geist);
@@ -712,23 +494,10 @@ button:focus-visible {
     margin: 0 0 4px;
     line-height: 1.2;
   }
-  .cv-sidebar {
-    display: block;
-    padding: 0;
-    margin: 0;
-  }
   .cv-contact {
+    display: block;
     font-size: 8.5pt;
     line-height: 1.6;
-  }
-  .contact-line {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: baseline;
-    column-gap: 9px;
-  }
-  .contact-divider {
-    display: inline;
   }
   .cv-section,
   #profile {
@@ -752,6 +521,9 @@ button:focus-visible {
     padding: 0;
     border: 0;
   }
+  .logo-entry {
+    display: block;
+  }
   .cv-entry + .cv-entry {
     margin-top: 7px;
   }
@@ -772,6 +544,7 @@ button:focus-visible {
   }
   .entry-context,
   .cv-entry > p,
+  .entry-details > p,
   .cv-bullets,
   .skill-group > p {
     font-size: inherit;

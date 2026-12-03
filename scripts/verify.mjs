@@ -23,23 +23,18 @@ try {
   page.on("console", (message) => {
     if (message.type() === "error") errors.push(message.text());
   });
-  async function assertTheme(target, appearance) {
-    await target.waitForFunction(
-      (value) =>
-        getComputedStyle(document.documentElement).colorScheme === value,
-      appearance,
+  async function assertLightPalette() {
+    await page.waitForFunction(
+      () => getComputedStyle(document.documentElement).colorScheme === "light",
     );
-    const brightness = await target.locator("#cv").evaluate((element) => {
+    const brightness = await page.locator("#cv").evaluate((element) => {
       const channels = getComputedStyle(element)
         .backgroundColor.match(/\d+/g)
         .slice(0, 3)
         .map(Number);
       return channels.reduce((sum, value) => sum + value, 0) / 3;
     });
-    assert.ok(
-      appearance === "dark" ? brightness < 80 : brightness > 220,
-      `Paper should use the ${appearance} palette`,
-    );
+    assert.ok(brightness > 220, "Paper should use the light palette");
   }
   async function printCV(filename) {
     await page.emulateMedia({ media: "print" });
@@ -61,16 +56,12 @@ try {
   }
   const response = await page.goto(baseUrl, { waitUntil: "networkidle" });
   assert.equal(response.status(), 200);
-  await page
-    .getByRole("radio", { name: "System theme", exact: true })
-    .waitFor();
   assert.equal(
-    await page
-      .getByRole("radio", { name: "System theme", exact: true })
-      .isChecked(),
-    true,
+    await page.getByRole("navigation").getByRole("radio").count(),
+    0,
+    "The toolbar should have no theme options",
   );
-  await assertTheme(page, "light");
+  await assertLightPalette();
   assert.ok((await page.title()).includes(cv.name));
   assert.equal(
     await page
@@ -93,6 +84,18 @@ try {
   for (const project of cv.projects)
     for (const bullet of project.bullets)
       assert.equal(await page.getByText(bullet, { exact: true }).count(), 1);
+  for (const [section, items] of [
+    ["education", cv.education],
+    ["experience", cv.experience],
+  ]) {
+    for (const item of items) {
+      if (!("logo" in item) || !item.logo) continue;
+      const logo = page.locator(`#${section} img[src="${item.logo}"]`);
+      await logo.scrollIntoViewIfNeeded();
+      await logo.evaluate((element) => element.decode());
+      assert.equal(await logo.isVisible(), true);
+    }
+  }
   assert.equal(await page.locator(`a[href="mailto:${cv.email}"]`).count(), 1);
   if (cv.phone)
     assert.equal(
@@ -164,95 +167,14 @@ try {
   await a11y();
   await page.screenshot({ path: ".tmp/mobile-full.png", fullPage: true });
   await page.screenshot({ path: ".tmp/mobile-hero.png" });
-  // System changes apply immediately while no manual override is selected.
-  await page.setViewportSize({ width: 1440, height: 1100 });
   await page.emulateMedia({ colorScheme: "dark" });
-  await assertTheme(page, "dark");
-  assert.equal(
-    await page
-      .getByRole("radio", { name: "System theme", exact: true })
-      .isChecked(),
-    true,
-  );
-  await a11y();
-  await page.screenshot({ path: ".tmp/desktop-dark.png", fullPage: true });
-  for (const width of [320, 375, 768, 1024, 1440]) {
-    await page.setViewportSize({ width, height: 900 });
-    assert.equal(
-      await page.evaluate(
-        () => document.documentElement.scrollWidth <= innerWidth,
-      ),
-      true,
-      `Dark-mode overflow at ${width}px`,
-    );
-  }
-  await page.setViewportSize({ width: 375, height: 812 });
-  await a11y();
-  await page.screenshot({ path: ".tmp/mobile-dark.png", fullPage: true });
-
-  // Explicit choices override the OS and survive reload; native radios support arrows.
-  await page.getByRole("radio", { name: "Light theme", exact: true }).check();
-  await assertTheme(page, "light");
+  await assertLightPalette();
+  await page.evaluate(() => localStorage.setItem("daniels-cv-theme", "dark"));
   await page.reload({ waitUntil: "networkidle" });
-  await assertTheme(page, "light");
-  assert.equal(
-    await page
-      .getByRole("radio", { name: "Light theme", exact: true })
-      .isChecked(),
-    true,
-  );
-  await page.getByRole("radio", { name: "Light theme", exact: true }).focus();
-  await page.keyboard.press("ArrowRight");
-  await assertTheme(page, "dark");
-  assert.equal(
-    await page
-      .getByRole("radio", { name: "Dark theme", exact: true })
-      .isChecked(),
-    true,
-  );
-  await page.reload({ waitUntil: "networkidle" });
-  await assertTheme(page, "dark");
-  await page.emulateMedia({ colorScheme: "light" });
-  await assertTheme(page, "dark");
-
-  // Preferences stay in sync between tabs.
-  const other = await context.newPage();
-  await other.goto(baseUrl, { waitUntil: "networkidle" });
-  await assertTheme(other, "dark");
-  await other.getByRole("radio", { name: "Light theme", exact: true }).check();
-  await assertTheme(page, "light");
-  await other.close();
-  await page.getByRole("radio", { name: "System theme", exact: true }).check();
-  await assertTheme(page, "light");
-  await page.emulateMedia({ colorScheme: "dark" });
-  await assertTheme(page, "dark");
-  await page.reload({ waitUntil: "networkidle" });
-  await assertTheme(page, "dark");
-  assert.equal(
-    await page
-      .getByRole("radio", { name: "System theme", exact: true })
-      .isChecked(),
-    true,
-  );
-  await page.setViewportSize({ width: 1440, height: 1100 });
-  await printCV(".tmp/printed-cv-from-dark.pdf");
-  await assertTheme(page, "dark");
-
-  // The initial inline theme script works before React's external bundles load.
-  const earlyContext = await browser.newContext({ colorScheme: "dark" });
-  await earlyContext.route(/\/_next\/.*\.js(?:\?.*)?$/, (route) =>
-    route.abort(),
-  );
-  const early = await earlyContext.newPage();
-  await early.goto(baseUrl, { waitUntil: "domcontentloaded" });
-  await assertTheme(early, "dark");
-  await early.evaluate(() => localStorage.setItem("daniels-cv-theme", "light"));
-  await early.reload({ waitUntil: "domcontentloaded" });
-  await assertTheme(early, "light");
-  await earlyContext.close();
+  await assertLightPalette();
   assert.deepEqual(errors, []);
   console.log(
-    "PASS: CV content and section order, original PDF download, print action, one-page A4 print output, sharing image, sitemap, five responsive widths in both themes, desktop/mobile WCAG checks, system theme changes, keyboard control, saved preferences, cross-tab sync, pre-hydration theme, light printing from dark mode, no browser errors.",
+    "PASS: CV content and section order, original PDF download, print action, one-page A4 print output, sharing image, sitemap, education and employer logos, five responsive widths, desktop/mobile WCAG checks, and light appearance with a dark system or saved preference, no browser errors.",
   );
 } finally {
   await browser.close();
