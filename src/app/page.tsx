@@ -1,8 +1,18 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
-import { ArrowDownToLine, ArrowUpRight } from "lucide-react";
+import {
+  ArrowDownToLine,
+  ArrowUpRight,
+  Mail,
+  Phone,
+  Globe,
+  ChevronDown,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PrintButton } from "@/components/print-button";
+import { InlineNote } from "@/components/inline-note";
+import { ProjectDetails } from "@/components/project-details";
+import { CopyEmail } from "@/components/copy-email";
 import { cv } from "@/content/cv";
 
 type SectionId =
@@ -70,9 +80,7 @@ export default function Home() {
           className="document-toolbar no-print"
           aria-label="Document actions"
         >
-          <a href={cv.url} className="document-domain" aria-label="CV home">
-            CV
-          </a>
+          <span className="availability">Seeking a placement</span>
           <div className="document-actions flex items-center gap-1.5">
             <PrintButton />
             <Button
@@ -94,18 +102,28 @@ export default function Home() {
         <main id="cv" className="cv-paper">
           <header className="cv-header">
             <h1>{cv.name}</h1>
-            <p className="cv-tagline no-print">
-              {cv.role} at {cv.education[0].institution}
+            <p className="role no-print">
+              {" "}
+              {cv.role} at{" "}
+              <InlineNote label={cv.education[0].institution}>
+                <p>{cv.education[0].description}</p>
+                <p>{cv.education[0].modules.join(" · ")}</p>
+              </InlineNote>
             </p>
             <address className="cv-contact">
               <div className="contact-line">
-                <a href={`mailto:${cv.email}`}>{cv.email}</a>
+                <a href={`mailto:${cv.email}`}>
+                  <Mail className="no-print" />
+                  {cv.email}
+                </a>
+                <CopyEmail email={cv.email} />
                 {cv.phone && (
                   <>
                     <span aria-hidden="true" className="contact-divider">
                       |
                     </span>
                     <a href={`tel:${cv.phone.replace(/\s/g, "")}`}>
+                      <Phone className="no-print" />
                       {cv.phone}
                     </a>
                   </>
@@ -117,6 +135,7 @@ export default function Home() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
+                  <Globe className="no-print" />
                   {cv.links.personal.label}
                   <ArrowUpRight className="contact-arrow" aria-hidden="true" />
                 </a>
@@ -128,15 +147,38 @@ export default function Home() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  {cv.links.linkedin.label}
+                  <span className="no-print">LinkedIn</span>
+                  <span className="print-only">{cv.links.linkedin.label}</span>
                   <ArrowUpRight className="contact-arrow" aria-hidden="true" />
                 </a>
               </div>
             </address>
           </header>
-
           <CVSection id="profile" title="Profile">
-            <p>{cv.profile}</p>
+            <p className="print-only">{cv.profile}</p>
+            <p className="intro no-print">
+              My team built{" "}
+              <InlineNote label={cv.projects[0].name}>
+                <p>
+                  LinkLens breaks a URL into parts and explains what looks
+                  suspicious. It runs in your browser and never stores the links
+                  you enter.
+                </p>
+                <a
+                  href={cv.projects[0].url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Try {cv.projects[0].name} ↗
+                </a>
+              </InlineNote>{" "}
+              to help people spot phishing links. I also reached the national
+              final of{" "}
+              <InlineNote label={cv.achievements[0].title}>
+                <p>{cv.achievements[0].description}</p>
+              </InlineNote>
+              .
+            </p>
           </CVSection>
 
           <CVSection id="education" title="Education">
@@ -151,9 +193,21 @@ export default function Home() {
                 </div>
                 <p>{item.description}</p>
                 {item.modules.length > 0 && (
-                  <p className="education-modules">
-                    Modules: {item.modules.join(", ")}.
-                  </p>
+                  <>
+                    <details className="no-print">
+                      <summary>
+                        Course modules <ChevronDown size={15} />
+                      </summary>
+                      <ul>
+                        {item.modules.map((module) => (
+                          <li key={module}>{module}</li>
+                        ))}
+                      </ul>
+                    </details>
+                    <p className="education-modules print-only">
+                      Modules: {item.modules.join(", ")}.
+                    </p>
+                  </>
                 )}
               </LogoEntry>
             ))}
@@ -177,7 +231,11 @@ export default function Home() {
                   </a>
                   <span className="entry-context"> — {project.context}</span>
                 </h3>
-                <BulletList items={project.bullets} />
+                <p className="no-print">{project.summary}</p>
+                <p className="stack no-print">{project.stack.join(" · ")}</p>
+                <ProjectDetails name={project.name}>
+                  <BulletList items={project.bullets} />
+                </ProjectDetails>
               </article>
             ))}
           </CVSection>

@@ -44,6 +44,10 @@ try {
         .evaluate((element) => getComputedStyle(element).backgroundColor),
       "rgb(255, 255, 255)",
     );
+    assert.equal(
+      await page.locator("#projects li:visible").count(),
+      cv.projects.flatMap((project) => project.bullets).length,
+    );
     const printed = await page.pdf({
       path: filename,
       preferCSSPageSize: true,
@@ -80,7 +84,10 @@ try {
       "Work experience",
     ],
   );
-  assert.equal(await page.locator("#profile p").textContent(), cv.profile);
+  assert.equal(
+    await page.locator("#profile .print-only").textContent(),
+    cv.profile,
+  );
   for (const project of cv.projects)
     for (const bullet of project.bullets)
       assert.equal(await page.getByText(bullet, { exact: true }).count(), 1);
@@ -131,7 +138,7 @@ try {
   await page.getByRole("heading", { level: 1 }).click();
   await page.evaluate(() => document.fonts.ready);
   const readingWidth = await page
-    .locator("#profile > p")
+    .locator("#profile .intro")
     .evaluate((element) => element.getBoundingClientRect().width);
   assert.ok(
     readingWidth > 400 && readingWidth < 900,
@@ -152,7 +159,42 @@ try {
   await a11y();
   await page.screenshot({ path: ".tmp/desktop-full.png", fullPage: true });
   await page.screenshot({ path: ".tmp/desktop-hero.png" });
+  const projectNote = page.getByRole("button", {
+    name: cv.projects[0].name,
+    exact: true,
+  });
+  const projectBullet = page.getByText(cv.projects[0].bullets[0], {
+    exact: true,
+  });
+  assert.equal(await projectBullet.isVisible(), false);
+  await page.getByRole("button", { name: "Show details for LinkLens" }).click();
+  assert.equal(await projectBullet.isVisible(), true);
+  await page.getByRole("button", { name: "Hide details for LinkLens" }).click();
+  await projectNote.click();
+  const note = page.getByRole("dialog", { name: cv.projects[0].name });
+  assert.equal(
+    await note.getByRole("link").getAttribute("href"),
+    cv.projects[0].url,
+  );
+  await page.keyboard.press("Escape");
+  await note.waitFor({ state: "hidden" });
+  await page.evaluate(() => {
+    navigator.clipboard.writeText = async (text) => {
+      window.copied = text;
+    };
+  });
+  await page.getByRole("button", { name: "Copy email address" }).click();
+  await page.getByText("Copied", { exact: true }).waitFor();
+  assert.equal(await page.evaluate(() => window.copied), cv.email);
+  await page.getByText("Course modules").click();
+  assert.equal(
+    await page.locator("#education details li:visible").count(),
+    cv.education[0].modules.length,
+  );
   await printCV(".tmp/printed-cv.pdf");
+  await page.getByText("Course modules").click();
+  await page.goto(baseUrl, { waitUntil: "networkidle" });
+  await page.evaluate(() => window.scrollTo(0, 0));
   for (const width of [320, 375, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     assert.equal(

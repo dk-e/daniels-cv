@@ -61,6 +61,9 @@ export const cv = {
     {
       name: "LinkLens",
       context: "University team project",
+      summary:
+        "A browser tool that breaks down a link and explains which parts could indicate phishing.",
+      stack: ["Next.js", "React", "TypeScript"],
       url: "https://linklens-one.vercel.app/",
       bullets: [
         "Developed an educational URL-analysis prototype in Next.js, React and TypeScript to help users recognise potential phishing indicators.",
@@ -71,6 +74,9 @@ export const cv = {
     {
       name: "Personal website",
       context: "dann.my",
+      summary:
+        "My blog, interactive travel map and live updates on what I’m listening to.",
+      stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
       url: "https://dann.my/",
       bullets: [
         "Built a website with Next.js, React, TypeScript and Tailwind CSS, including a blog, interactive travel map and API integrations for music and live activity.",
