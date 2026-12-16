@@ -1,17 +1,19 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
-import { ArrowDownToLine, ArrowUpRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ArrowUpRight } from "lucide-react";
+import { CopyEmail } from "@/components/copy-email";
+import { LinkChecker } from "@/components/link-checker";
 import { PrintButton } from "@/components/print-button";
+import { Skyline } from "@/components/skyline";
 import { cv } from "@/content/cv";
 
+const demos: Record<string, ReactNode> = {
+  LinkLens: <LinkChecker />,
+  "Personal website": <Skyline />,
+};
+
 type SectionId =
-  | "profile"
-  | "education"
-  | "projects"
-  | "skills"
-  | "experience"
-  | "achievements";
+  "education" | "projects" | "skills" | "experience" | "achievements";
 
 function CVSection({
   id,
@@ -27,7 +29,7 @@ function CVSection({
       <h2 id={`${id}-heading`} className="cv-section-title">
         {title}
       </h2>
-      {children}
+      <div className="cv-section-body">{children}</div>
     </section>
   );
 }
@@ -59,6 +61,22 @@ function LogoEntry({ logo, children }: { logo?: string; children: ReactNode }) {
   );
 }
 
+function EntryHeading({
+  children,
+  period,
+}: {
+  children: ReactNode;
+  period: string;
+}) {
+  return (
+    <div className="entry-heading">
+      <h3>{children}</h3>
+      <span className="leader no-print" aria-hidden="true" />
+      <p className="entry-date">{period}</p>
+    </div>
+  );
+}
+
 export default function Home() {
   return (
     <>
@@ -66,40 +84,16 @@ export default function Home() {
         Skip to CV
       </a>
       <div className="document-wrap">
-        <nav
-          className="document-toolbar no-print"
-          aria-label="Document actions"
-        >
-          <a href={cv.url} className="document-domain" aria-label="CV home">
-            CV
-          </a>
-          <div className="document-actions flex items-center gap-1.5">
-            <PrintButton />
-            <Button
-              asChild
-              variant="ghost"
-              size="sm"
-              className="download-button"
-            >
-              <a href={cv.cvFile} download aria-label="Download PDF">
-                <ArrowDownToLine aria-hidden="true" className="size-3.5" />
-                <span>
-                  <span className="download-word">Download </span>PDF
-                </span>
-              </a>
-            </Button>
-          </div>
-        </nav>
-
         <main id="cv" className="cv-paper">
           <header className="cv-header">
             <h1>{cv.name}</h1>
-            <p className="cv-tagline no-print">
-              {cv.role} at {cv.education[0].institution}
-            </p>
+            <p className="intro no-print">{cv.intro}</p>
             <address className="cv-contact">
               <div className="contact-line">
-                <a href={`mailto:${cv.email}`}>{cv.email}</a>
+                <span className="contact-email">
+                  <a href={`mailto:${cv.email}`}>{cv.email}</a>
+                  <CopyEmail email={cv.email} />
+                </span>
                 {cv.phone && (
                   <>
                     <span aria-hidden="true" className="contact-divider">
@@ -118,7 +112,6 @@ export default function Home() {
                   rel="noopener noreferrer"
                 >
                   {cv.links.personal.label}
-                  <ArrowUpRight className="contact-arrow" aria-hidden="true" />
                 </a>
                 <span aria-hidden="true" className="contact-divider">
                   |
@@ -128,27 +121,36 @@ export default function Home() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  {cv.links.linkedin.label}
-                  <ArrowUpRight className="contact-arrow" aria-hidden="true" />
+                  <span className="no-print">LinkedIn</span>
+                  <span className="print-only">{cv.links.linkedin.label}</span>
                 </a>
               </div>
             </address>
+            <div className="document-actions no-print">
+              <a href={cv.cvFile} download className="download-button">
+                Download PDF
+              </a>
+              <PrintButton />
+            </div>
           </header>
 
-          <CVSection id="profile" title="Profile">
+          <section
+            id="profile"
+            className="cv-section print-only"
+            aria-labelledby="profile-heading"
+          >
+            <h2 id="profile-heading" className="cv-section-title">
+              Profile
+            </h2>
             <p>{cv.profile}</p>
-          </CVSection>
+          </section>
 
           <CVSection id="education" title="Education">
             {cv.education.map((item) => (
-              <LogoEntry
-                key={item.institution}
-                logo={"logo" in item ? item.logo : undefined}
-              >
-                <div className="entry-heading">
-                  <h3>{item.institution}</h3>
-                  <p className="entry-date">{item.period}</p>
-                </div>
+              <LogoEntry key={item.institution} logo={item.logo}>
+                <EntryHeading period={item.period}>
+                  {item.institution}
+                </EntryHeading>
                 <p>{item.description}</p>
                 {item.modules.length > 0 && (
                   <p className="education-modules">
@@ -175,9 +177,19 @@ export default function Home() {
                       className="project-arrow"
                     />
                   </a>
-                  <span className="entry-context"> — {project.context}</span>
+                  <span className="entry-context print-only">
+                    {" "}
+                    — {project.context}
+                  </span>
                 </h3>
-                <BulletList items={project.bullets} />
+                <p className="no-print">{project.summary}</p>
+                {demos[project.name]}
+                <p className="stack no-print">
+                  Built with {project.stack.join(", ")}
+                </p>
+                <div className="print-only">
+                  <BulletList items={project.bullets} />
+                </div>
               </article>
             ))}
           </CVSection>
@@ -185,38 +197,34 @@ export default function Home() {
           <CVSection id="skills" title="Technical skills">
             {cv.skills.map((group) => (
               <div key={group.category} className="skill-group">
-                <h3>{group.category}:</h3> <p>{group.items.join(", ")}.</p>
+                <h3>
+                  {group.category}
+                  <span className="print-colon">:</span>
+                </h3>{" "}
+                <p>{group.items.join(", ")}</p>
               </div>
             ))}
           </CVSection>
 
           <CVSection id="achievements" title="Achievements">
-            <div className="achievement-list">
-              {cv.achievements.map((achievement) => (
-                <p key={achievement.title} className="achievement-item">
-                  <strong>
-                    {achievement.title}
-                    <span className="print-colon">:</span>
-                  </strong>{" "}
-                  <span>{achievement.description}</span>
-                </p>
-              ))}
-            </div>
+            {cv.achievements.map((achievement) => (
+              <div key={achievement.title} className="achievement-item">
+                <h3>
+                  {achievement.title}
+                  <span className="print-colon">:</span>
+                </h3>{" "}
+                <p>{achievement.description}</p>
+              </div>
+            ))}
           </CVSection>
 
           <CVSection id="experience" title="Work experience">
             {cv.experience.map((job) => (
-              <LogoEntry
-                key={job.company}
-                logo={"logo" in job ? job.logo : undefined}
-              >
-                <div className="entry-heading">
-                  <h3>
-                    {job.role}
-                    <span className="entry-context"> — {job.company}</span>
-                  </h3>
-                  <p className="entry-date">{job.period}</p>
-                </div>
+              <LogoEntry key={job.company} logo={job.logo}>
+                <EntryHeading period={job.period}>
+                  {job.role}
+                  <span className="entry-context">, {job.company}</span>
+                </EntryHeading>
                 <p className="entry-location">{job.location}</p>
                 {job.description && <p>{job.description}</p>}
                 {job.bullets.length > 0 && <BulletList items={job.bullets} />}
@@ -224,14 +232,6 @@ export default function Home() {
             ))}
           </CVSection>
         </main>
-        <footer className="document-footer no-print">
-          <span>
-            © {new Date().getFullYear()} {cv.name}
-          </span>
-          <a href={cv.cvFile} download>
-            Download original CV <span aria-hidden="true">↗</span>
-          </a>
-        </footer>
       </div>
     </>
   );
