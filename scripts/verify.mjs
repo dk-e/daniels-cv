@@ -74,7 +74,9 @@ try {
     1,
   );
   assert.deepEqual(
-    await page.getByRole("heading", { level: 2 }).allTextContents(),
+    await page
+      .getByRole("heading", { level: 2, includeHidden: true })
+      .allTextContents(),
     [
       "Profile",
       "Education",
@@ -84,10 +86,7 @@ try {
       "Work experience",
     ],
   );
-  assert.equal(
-    await page.locator("#profile .print-only").textContent(),
-    cv.profile,
-  );
+  assert.equal(await page.locator("#profile p").textContent(), cv.profile);
   for (const project of cv.projects)
     for (const bullet of project.bullets)
       assert.equal(await page.getByText(bullet, { exact: true }).count(), 1);
@@ -138,7 +137,7 @@ try {
   await page.getByRole("heading", { level: 1 }).click();
   await page.evaluate(() => document.fonts.ready);
   const readingWidth = await page
-    .locator("#profile .intro")
+    .locator(".intro")
     .evaluate((element) => element.getBoundingClientRect().width);
   assert.ok(
     readingWidth > 400 && readingWidth < 900,
@@ -159,25 +158,27 @@ try {
   await a11y();
   await page.screenshot({ path: ".tmp/desktop-full.png", fullPage: true });
   await page.screenshot({ path: ".tmp/desktop-hero.png" });
-  const projectNote = page.getByRole("button", {
-    name: cv.projects[0].name,
-    exact: true,
-  });
-  const projectBullet = page.getByText(cv.projects[0].bullets[0], {
-    exact: true,
-  });
-  assert.equal(await projectBullet.isVisible(), false);
-  await page.getByRole("button", { name: "Show details for LinkLens" }).click();
-  assert.equal(await projectBullet.isVisible(), true);
-  await page.getByRole("button", { name: "Hide details for LinkLens" }).click();
-  await projectNote.click();
-  const note = page.getByRole("dialog", { name: cv.projects[0].name });
   assert.equal(
-    await note.getByRole("link").getAttribute("href"),
-    cv.projects[0].url,
+    await page
+      .getByText(cv.projects[0].bullets[0], { exact: true })
+      .isVisible(),
+    false,
   );
-  await page.keyboard.press("Escape");
-  await note.waitFor({ state: "hidden" });
+  const link = page.getByRole("textbox", { name: "Link to check" });
+  const verdict = page.getByRole("status").filter({ hasText: "out of 100" });
+  await link.fill("https://www.bbc.co.uk/news");
+  await verdict.getByText("Goes to bbc.co.uk. Scores 100").waitFor();
+  await link.fill("https://yourbank.com@192.0.2.44/login");
+  await verdict.getByText("Goes to 192.0.2.44. Scores 40").waitFor();
+  const overlay = await page.locator(".checker-field").evaluate((field) => {
+    const input = field.querySelector("textarea");
+    return input.scrollHeight - input.clientHeight;
+  });
+  assert.equal(overlay, 0, "The editable link should wrap like its highlights");
+  const time = page.getByRole("slider", { name: "Time of day in Manchester" });
+  await time.fill("13");
+  assert.equal(await time.getAttribute("aria-valuetext"), "13:00");
+  await page.getByRole("button", { name: "Back to now" }).click();
   await page.evaluate(() => {
     navigator.clipboard.writeText = async (text) => {
       window.copied = text;
@@ -186,13 +187,7 @@ try {
   await page.getByRole("button", { name: "Copy email address" }).click();
   await page.getByText("Copied", { exact: true }).waitFor();
   assert.equal(await page.evaluate(() => window.copied), cv.email);
-  await page.getByText("Course modules").click();
-  assert.equal(
-    await page.locator("#education details li:visible").count(),
-    cv.education[0].modules.length,
-  );
   await printCV(".tmp/printed-cv.pdf");
-  await page.getByText("Course modules").click();
   await page.goto(baseUrl, { waitUntil: "networkidle" });
   await page.evaluate(() => window.scrollTo(0, 0));
   for (const width of [320, 375, 768, 1024, 1440]) {
@@ -216,7 +211,7 @@ try {
   await assertLightPalette();
   assert.deepEqual(errors, []);
   console.log(
-    "PASS: CV content and section order, original PDF download, print action, one-page A4 print output, sharing image, sitemap, education and employer logos, five responsive widths, desktop/mobile WCAG checks, and light appearance with a dark system or saved preference, no browser errors.",
+    "PASS: CV content and section order, original PDF download, print action, one-page A4 print output, sharing image, sitemap, link checker, skyline slider, education and employer logos, five responsive widths, desktop/mobile WCAG checks, and light appearance with a dark system or saved preference, no browser errors.",
   );
 } finally {
   await browser.close();

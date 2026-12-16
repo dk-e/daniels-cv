@@ -23,6 +23,8 @@ export const cv = {
       url: "https://linkedin.com/in/--dan",
     },
   },
+  intro:
+    "is a cyber security student at Manchester Met who finished first year with an 80% average. Now looking for a placement in a security team.",
   profile:
     "Cyber Security undergraduate at Manchester Metropolitan University seeking a placement to apply my academic knowledge and project experience in a professional security team. Achieved an 80% first-year average and developed an educational phishing-awareness prototype through a university team project. Keen to contribute to practical security work while developing my technical and problem-solving skills.",
   education: [
@@ -62,7 +64,7 @@ export const cv = {
       name: "LinkLens",
       context: "University team project",
       summary:
-        "A browser tool that breaks down a link and explains which parts could indicate phishing.",
+        "A phishing-awareness tool I built with my team at university. It takes a link apart and explains what looks wrong with it. This is a small version, so paste something in. It never leaves your browser.",
       stack: ["Next.js", "React", "TypeScript"],
       url: "https://linklens-one.vercel.app/",
       bullets: [
@@ -75,7 +77,7 @@ export const cv = {
       name: "Personal website",
       context: "dann.my",
       summary:
-        "My blog, interactive travel map and live updates on what I’m listening to.",
+        "My corner of the internet, with a blog, a travel map and whatever I’m listening to. It opens on the Manchester skyline, drawn in code, with the sun where it really is. Drag the slider to move through the day.",
       stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
       url: "https://dann.my/",
       bullets: [

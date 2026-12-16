@@ -1,6 +1,6 @@
 # daniels.cv
 
-Daniel Keenan’s personal CV website. Built with Next.js App Router, TypeScript, Tailwind CSS, shadcn/ui, and Lucide icons. The CV has a centered reading column, a left-aligned header, ruled sections, and a white background. The full original CV content prints on one A4 page.
+Daniel Keenan’s personal CV website. Built with Next.js App Router, TypeScript, Tailwind CSS, shadcn/ui, and Lucide icons. Section names sit beside a centered reading column on a white background, and both projects have a working demo on the page. The full original CV content prints on one A4 page.
 
 ## Run it
 
@@ -18,9 +18,9 @@ Open http://localhost:3000. Changes to the source appear automatically.
 **Start with `src/content/cv.ts`.** It contains your name, contact details, role, profile, projects, education, experience, skills, and achievements. Comments at the top explain the few conventions. Add or remove items in the arrays to change the sections.
 
 - **Contact:** update `email`, `phone`, and `links`. Set `phone` to an empty string to hide it.
-- **Profile:** edit `profile` to update the opening paragraph.
-- **Tagline:** the line beneath your name uses `role` and your first education entry.
-- **Education, projects, experience, and achievements:** edit the matching arrays. Their order matches your PDF. Project bullet points are always visible.
+- **Profile:** edit `profile` to update the printed opening paragraph.
+- **Opening line:** `intro` follows on from your name on the website. The longer `profile` is used in print and link previews.
+- **Education, projects, experience, and achievements:** edit the matching arrays. Their order matches your PDF. On screen, projects show their `summary` and demo. Their `bullets` are used in print.
 - **Education and employer logos:** add images to `public/logos/` and set `logo` on the entry to its `/logos/...` path.
 - **Downloadable CV:** replace `public/Daniel_Keenan_CV.pdf`. The PDF is separate from the website content and does not update automatically.
 - **Colours and fonts:** edit the CSS variables in `src/app/globals.css`.
@@ -69,6 +69,8 @@ src/app/page.tsx                Page sections
 src/app/layout.tsx              Metadata and fonts
 src/app/globals.css             Theme and styles
 src/components/print-button.tsx  Browser print action
+src/components/link-checker.tsx  LinkLens demo (rules in src/lib/check-link.ts)
+src/components/skyline/        Manchester skyline, copied from the dann.my repository
 src/components/ui/             shadcn/ui components
 public/Daniel_Keenan_CV.pdf     Original downloadable CV
 scripts/generate-og.ts          Social sharing image generator
@@ -90,4 +92,4 @@ Screenshots are saved to the ignored `.tmp/` directory. Use `CV_TEST_URL` to che
 
 ## Design references
 
-The design takes its fine rules from [Alex Garnepudi’s site](https://alex.cv/) and its header and logo placement from [Jack LaFond’s site](https://www.jacklafond.com/). The education logos come from [Manchester Metropolitan University](https://www.mmu.ac.uk/about-us), [New College Pontefract](https://ncpontefract.ac.uk/), and [Crofton Academy](https://www.croftonacademy.org.uk/). The employer logos come from the company pages for [Eden Menswear](https://uk.linkedin.com/company/eden-menswear) and [Amico IT Services](https://uk.linkedin.com/company/amicoitservices).
+The typeface, dotted leaders and skyline come from [dann.my](https://dann.my/). The education logos come from [Manchester Metropolitan University](https://www.mmu.ac.uk/about-us), [New College Pontefract](https://ncpontefract.ac.uk/), and [Crofton Academy](https://www.croftonacademy.org.uk/). The employer logos come from the company pages for [Eden Menswear](https://uk.linkedin.com/company/eden-menswear) and [Amico IT Services](https://uk.linkedin.com/company/amicoitservices).
