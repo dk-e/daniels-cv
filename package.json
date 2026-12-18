@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "serve out -l 3000",
     "typecheck": "tsc --noEmit",
-    "prebuild": "node --experimental-strip-types scripts/generate-og.ts",
+    "prebuild": "bun scripts/generate-og.ts",
     "format": "prettier --write src scripts *.json *.ts *.mjs README.md",
     "verify": "node --experimental-strip-types scripts/verify.mjs"
   },

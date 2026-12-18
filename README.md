@@ -7,8 +7,8 @@ Daniel Keenan’s personal CV website. Built with Next.js App Router, TypeScript
 Requires Node.js 22.18 or newer.
 
 ```sh
-npm install
-npm run dev
+bun install
+bun run dev
 ```
 
 Open http://localhost:3000. Changes to the source appear automatically.
@@ -33,12 +33,12 @@ There is no CMS, database, sign-in, analytics, or third-party font request. The 
 ## Build and check
 
 ```sh
-npm run typecheck
-npm run build
-npm start
+bun run typecheck
+bun run build
+bun start
 ```
 
-`npm run build` generates the sharing image and exports the finished site to `out/`. `npm start` serves that export at http://localhost:3000, so build first. Use the print button or the browser’s Print command for an A4 version of the webpage; the Download CV button always downloads the supplied PDF.
+`bun run build` generates the sharing image and exports the finished site to `out/`. `bun start` serves that export at http://localhost:3000, so build first. Use the print button or the browser’s Print command for an A4 version of the webpage; the Download CV button always downloads the supplied PDF.
 
 ## Hosting and deployments
 
@@ -47,7 +47,7 @@ npm start
 - **Vercel project:** `daniels-cv` in `dan’s projects`
 - **Production branch:** `main`
 
-Vercel is connected to the GitHub repository. Push changes to `main` to build and deploy the updated website automatically. `vercel.json` declares Next.js, `npm ci`, and `npm run build`. Vercel detects the Next.js static export automatically; local builds also produce an `out/` directory.
+Vercel is connected to the GitHub repository. Push changes to `main` to build and deploy the updated website automatically. `vercel.json` declares Next.js, `bun install --frozen-lockfile`, and `bun run build`. Vercel detects the Next.js static export automatically; local builds also produce an `out/` directory.
 
 ```sh
 git add src/content/cv.ts
@@ -82,10 +82,10 @@ A production smoke check covers the original CV content, section order, educatio
 
 ```sh
 npx playwright install chromium
-npm run build
-npm start
+bun run build
+bun start
 # In another terminal:
-npm run verify
+bun run verify
 ```
 
 Screenshots are saved to the ignored `.tmp/` directory. Use `CV_TEST_URL` to check another local URL and `CV_BROWSER_EXECUTABLE` to use an existing Chromium executable.
